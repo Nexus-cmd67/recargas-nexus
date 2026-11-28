@@ -1,693 +1,1309 @@
 <!doctype html>
 <html lang="es-MX">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#080b14">
-<title>ᯓ★ Recargas Nexus | Recargas gamer en México</title>
-<style>
-:root{
-  --bg:#080b14;
-  --panel:#101625;
-  --panel2:#141d2e;
-  --text:#f2f6ff;
-  --muted:#a7b1c5;
-  --cyan:#45f4e5;
-  --pink:#ec69ff;
-  --purple:#8a66ff;
-  --line:#243149;
-  --radius:18px;
-}w
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:82px}
-body{
-  margin:0;
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#050711">
+  <meta name="description" content="Recargas Nexus: diamantes, bonos y oro para tus juegos favoritos con precios en pesos mexicanos. Atención 24 horas.">
+  <title>Recargas Nexus · Recargas gamer en MXN</title>
+  <style>
+:root {
+  --bg: #050711;
+  --bg-2: #080e1f;
+  --panel: rgba(12, 19, 39, 0.92);
+  --panel-2: #0d1530;
+  --line: rgba(47, 243, 224, 0.18);
+  --text: #eaf5ff;
+  --muted: #9fb0cc;
+  --turq: #2ff3e0;
+  --pink: #ff4fb8;
+  --purple: #9b6bff;
+  --radius: 18px;
+  --shadow: 0 14px 38px rgba(0, 0, 0, 0.42);
+}
+
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
   background:
-    radial-gradient(ellipse at 80% -5%, #1d2854 0, transparent 42%),
-    radial-gradient(ellipse at 10% 35%, #27153d 0, transparent 40%),
-    var(--bg);
-  color:var(--text);
-  font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;
+    radial-gradient(circle at 8% -8%, rgba(47, 243, 224, 0.13), transparent 42%),
+    radial-gradient(circle at 95% 4%, rgba(155, 107, 255, 0.16), transparent 44%),
+    radial-gradient(circle at 50% 60%, rgba(255, 79, 184, 0.05), transparent 55%),
+    linear-gradient(180deg, #050711 0%, #080e20 50%, #04060e 100%);
+  -webkit-text-size-adjust: 100%;
 }
-a{color:inherit;text-decoration:none}
-button,select{font:inherit}
-button,a,select{touch-action:manipulation}
-.wrap{width:min(1120px,92%);margin:auto}
 
-header{
-  position:sticky;top:0;z-index:20;
-  background:#080b14f2;
-  border-bottom:1px solid var(--line);
-  backdrop-filter:blur(14px);
+body.modal-open { overflow: hidden; }
+
+[hidden] { display: none !important; }
+
+h1, h2, h3 { line-height: 1.18; letter-spacing: -0.02em; margin: 0 0 0.5rem; }
+h1 { font-size: clamp(2rem, 8.5vw, 3.5rem); }
+h2 { font-size: clamp(1.35rem, 5.5vw, 2rem); }
+h3 { font-size: 1.05rem; }
+p { margin: 0 0 0.75rem; }
+a { color: inherit; }
+img { max-width: 100%; display: block; }
+
+.container { width: min(100% - 2rem, 1080px); margin-inline: auto; }
+
+.eyebrow {
+  color: var(--turq);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.19em;
+  text-transform: uppercase;
+  margin-bottom: 0.55rem;
 }
-.nav{min-height:66px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand{font-weight:900;letter-spacing:.06em;font-size:clamp(15px,3.2vw,20px);display:flex;align-items:center;gap:6px}
-.brand span{color:var(--cyan)}
 
-.btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  border:1px solid var(--cyan);border-radius:12px;padding:10px 15px;
-  background:#10252b;color:var(--text);font-weight:750;cursor:pointer;
-  transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+.muted { color: var(--muted); font-size: 0.9rem; }
+
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  z-index: 200;
+  padding: 0.7rem 1rem;
+  background: var(--turq);
+  color: #041018;
+  font-weight: 800;
 }
-.btn:hover{transform:translateY(-2px);box-shadow:0 0 18px #45f4e538}
-.btn.primary{background:linear-gradient(110deg,#27cfc5,#8a66ff);border:0;color:#071018}
-.btn.pink{border-color:var(--pink);background:#251333}
-.btn.pink:hover{box-shadow:0 0 18px #ec69ff40}
-.btn.small{padding:8px 12px;font-size:13px}
+.skip-link:focus { left: 0.5rem; top: 0.5rem; }
 
-.hero{padding:36px 0 18px}
-.hero-box{
-  position:relative;overflow:hidden;
-  border:1px solid #384c73;border-radius:26px;
-  padding:clamp(22px,5.5vw,52px);
+:focus-visible { outline: 2px solid var(--pink); outline-offset: 3px; }
+
+/* ---------- Header ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: rgba(5, 7, 17, 0.86);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.header-inner {
+  min-height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  text-decoration: none;
+  font-weight: 900;
+  font-size: 0.98rem;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+.brand-mark {
+  color: var(--turq);
+  font-size: 1.35rem;
+  text-shadow: 0 0 14px rgba(47, 243, 224, 0.6);
+}
+.brand-name span { color: var(--pink); }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 46px;
+  padding: 0.7rem 1.05rem;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 800;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn:active { transform: translateY(0); }
+.btn-sm { min-height: 38px; padding: 0.45rem 0.7rem; font-size: 0.78rem; border-radius: 10px; }
+.btn-wa {
+  background: linear-gradient(135deg, #3ee07d, #17a05b);
+  color: #03140b;
+  border-color: rgba(255, 255, 255, 0.16);
+  box-shadow: 0 6px 20px rgba(46, 214, 120, 0.18);
+}
+.btn-binance {
+  background: linear-gradient(135deg, #ffcc55, #f0a500);
+  color: #1b1200;
+  border-color: rgba(255, 255, 255, 0.16);
+  box-shadow: 0 6px 20px rgba(240, 165, 0, 0.18);
+}
+.btn-outline {
+  background: rgba(47, 243, 224, 0.06);
+  border-color: rgba(47, 243, 224, 0.42);
+  color: var(--turq);
+}
+.btn-ghost {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.16);
+  color: var(--text);
+}
+.btn-buy {
+  width: 100%;
+  background: linear-gradient(135deg, rgba(47, 243, 224, 0.96), rgba(155, 107, 255, 0.95));
+  color: #04101c;
+  border-color: rgba(255, 255, 255, 0.25);
+  box-shadow: 0 6px 18px rgba(47, 243, 224, 0.14);
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 3.2rem 0 2.1rem;
+  border-bottom: 1px solid var(--line);
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(47, 243, 224, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(47, 243, 224, 0.045) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: linear-gradient(180deg, #000, transparent 85%);
+  -webkit-mask-image: linear-gradient(180deg, #000, transparent 85%);
+  pointer-events: none;
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  width: 320px;
+  height: 320px;
+  right: -140px;
+  top: -120px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 79, 184, 0.18), transparent 68%);
+  pointer-events: none;
+}
+.hero-inner { position: relative; z-index: 1; }
+.hero h1 { text-shadow: 0 4px 24px rgba(0, 0, 0, 0.6); }
+.hero-lede {
+  max-width: 46rem;
+  font-size: 1.02rem;
+  color: #cfe0f5;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.65);
+}
+.hero-meta {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  padding: 0.5rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(8, 14, 31, 0.7);
+  color: var(--turq);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+.hero-orbit {
+  margin-top: 1.4rem;
+  color: rgba(159, 176, 204, 0.5);
+  letter-spacing: 0.55em;
+  font-size: 0.95rem;
+}
+.hero-orbit span { color: rgba(255, 79, 184, 0.5); }
+
+/* ---------- Quick nav ---------- */
+.quick-nav {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding: 0.9rem 0;
+  scrollbar-width: thin;
+  scroll-snap-type: x proximity;
+}
+.quick-nav a {
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+  white-space: nowrap;
+  padding: 0.45rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(13, 21, 48, 0.8);
+  color: #d7e6fa;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: border-color 0.18s ease, color 0.18s ease;
+}
+.quick-nav a:hover { border-color: var(--turq); color: var(--turq); }
+
+/* ---------- Sections ---------- */
+.section, .store-section { padding: 2.4rem 0 0; }
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-bottom: 1rem;
+}
+.section-hint { color: var(--muted); font-size: 0.82rem; margin: 0; }
+
+.card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: linear-gradient(160deg, rgba(19, 28, 56, 0.9), rgba(8, 13, 28, 0.95));
+  box-shadow: var(--shadow);
+  padding: 1.15rem;
+}
+.simple-card p:last-child { margin-bottom: 0; }
+.simple-card .btn { margin-top: 0.5rem; }
+
+.notice {
+  margin-top: 1.4rem;
+  padding: 0.9rem 1rem;
+  border-left: 3px solid var(--purple);
+  border-radius: 10px;
+  background: rgba(155, 107, 255, 0.08);
+  color: #d7d0f5;
+  font-size: 0.88rem;
+}
+
+/* ---------- Game switcher ---------- */
+.game-switcher {
+  display: flex;
+  gap: 0.55rem;
+  overflow-x: auto;
+  padding: 0.2rem 0 0.9rem;
+  scrollbar-width: thin;
+  scroll-snap-type: x proximity;
+}
+.game-tab {
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  width: 104px;
+  min-height: 88px;
+  padding: 0.6rem 0.45rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  background: rgba(10, 16, 34, 0.9);
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+.game-tab img {
+  width: 100%;
+  height: 34px;
+  object-fit: contain;
+  border-radius: 6px;
+}
+.game-tab.is-active {
+  border-color: var(--turq);
+  color: var(--text);
+  background: linear-gradient(160deg, rgba(26, 67, 76, 0.85), rgba(30, 14, 52, 0.9));
+  box-shadow: 0 0 0 1px rgba(255, 79, 184, 0.25), 0 0 18px rgba(47, 243, 224, 0.16);
+}
+.game-tab:hover { transform: translateY(-2px); }
+
+/* ---------- Game panel ---------- */
+.game-panel { animation: panelIn 0.26s ease-out both; }
+.game-panel.host-fallback { animation: none; }
+
+.game-hero {
+  position: relative;
+  min-height: 220px;
+  display: flex;
+  align-items: flex-end;
+  padding: 1.2rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background-color: #070c1b;
+  background-image: linear-gradient(180deg, rgba(4, 7, 16, 0.42) 0%, rgba(4, 7, 16, 0.72) 45%, rgba(4, 7, 16, 0.96) 100%), var(--art);
+  background-size: cover;
+  background-position: center;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.game-hero::after {
+  content: "";
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  bottom: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--turq), var(--pink), transparent);
+  opacity: 0.85;
+}
+.game-hero-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+.game-logo {
+  flex: 0 0 auto;
+  width: 78px;
+  height: 64px;
+  object-fit: contain;
+  padding: 0.35rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+  background: rgba(4, 8, 18, 0.62);
+  filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.75));
+}
+.game-hero h3 { font-size: clamp(1.5rem, 6vw, 2.3rem); margin: 0; text-shadow: 0 3px 14px rgba(0, 0, 0, 0.8); }
+.game-desc { margin: 0.25rem 0 0; color: #d8e6f7; font-size: 0.85rem; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85); }
+
+.game-body { padding: 1.1rem 0 0; }
+.region-note {
+  padding: 0.7rem 0.85rem;
+  border: 1px solid rgba(255, 79, 184, 0.32);
+  border-radius: 12px;
+  background: rgba(255, 79, 184, 0.08);
+  font-size: 0.86rem;
+  color: #ffd8ee;
+}
+
+.packages {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.85rem;
+  margin: 1rem 0 0.8rem;
+}
+.package {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-height: 172px;
+  padding: 1rem;
+  border: 1px solid rgba(155, 107, 255, 0.24);
+  border-radius: 16px;
+  background: linear-gradient(160deg, rgba(18, 27, 55, 0.95), rgba(8, 13, 28, 0.96));
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.34);
+}
+.package .amount { font-size: 1.15rem; font-weight: 900; margin: 0; }
+.package .coin { color: var(--muted); font-size: 0.78rem; margin: 0; }
+.package .price { color: var(--turq); font-size: 1.55rem; font-weight: 900; margin: 0.2rem 0 0.65rem; }
+.package .price small { font-size: 0.72rem; color: var(--muted); font-weight: 700; }
+.package .btn { margin-top: auto; }
+.badge {
+  align-self: flex-start;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--turq), var(--pink));
+  color: #08101f;
+  font-size: 0.68rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+}
+.package.featured {
+  border-color: rgba(47, 243, 224, 0.85);
+  background: linear-gradient(160deg, rgba(15, 54, 63, 0.94), rgba(37, 14, 55, 0.95));
+  box-shadow: 0 0 0 1px rgba(255, 79, 184, 0.3), 0 0 26px rgba(47, 243, 224, 0.16), inset 0 0 20px rgba(47, 243, 224, 0.05);
+}
+.package.featured .amount { font-size: 1.38rem; }
+.package.featured .price { font-size: 1.95rem; }
+.featured-note { color: var(--muted); font-size: 0.82rem; }
+
+/* ---------- ID guide + checklist ---------- */
+.id-guide {
+  margin-top: 1.15rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(11, 18, 38, 0.85);
+  overflow: hidden;
+}
+.id-guide summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-height: 50px;
+  padding: 0.8rem 1rem;
+  font-weight: 800;
+  font-size: 0.9rem;
+  cursor: pointer;
+  list-style: none;
+}
+.id-guide summary::-webkit-details-marker { display: none; }
+.id-guide summary::after {
+  content: "+";
+  color: var(--turq);
+  font-size: 1.2rem;
+  line-height: 1;
+}
+.id-guide[open] summary::after { content: "−"; }
+.guide-body { padding: 0 1rem 1rem; border-top: 1px solid var(--line); }
+.flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0.85rem 0;
+}
+.flow span {
+  padding: 0.35rem 0.6rem;
+  border: 1px solid rgba(47, 243, 224, 0.35);
+  border-radius: 9px;
+  background: rgba(47, 243, 224, 0.07);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.flow b { color: var(--pink); }
+.guide-body p { font-size: 0.88rem; }
+
+.checklist {
+  margin-top: 1rem;
+  padding: 0.9rem 1rem;
+  border: 1px dashed rgba(155, 107, 255, 0.4);
+  border-radius: 14px;
+  background: rgba(155, 107, 255, 0.06);
+}
+.checklist h3 { font-size: 0.9rem; color: #ddd2ff; }
+.checklist ul { margin: 0; padding-left: 1.1rem; color: #d8def0; font-size: 0.85rem; }
+.checklist li + li { margin-top: 0.3rem; }
+.checklist li::marker { color: var(--turq); }
+
+/* ---------- Promo ---------- */
+.promo-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+  padding: 1rem;
+  border: 1px solid rgba(47, 243, 224, 0.4);
+  border-radius: var(--radius);
+  background: linear-gradient(160deg, rgba(16, 48, 58, 0.85), rgba(10, 15, 33, 0.95));
+  margin-bottom: 0.9rem;
+}
+.promo-icon {
+  flex: 0 0 auto;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: rgba(47, 243, 224, 0.12);
+  color: var(--turq);
+  font-size: 1.35rem;
+}
+.promo-card h3 { font-size: 1rem; }
+.promo-card p:last-child { margin-bottom: 0; }
+
+/* ---------- Referencias ---------- */
+.carousel {
+  display: flex;
+  gap: 0.8rem;
+  overflow-x: auto;
+  padding: 0.2rem 0 0.8rem;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+}
+.ref-card {
+  flex: 0 0 80%;
+  scroll-snap-align: start;
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  border: 1px dashed rgba(155, 107, 255, 0.55);
+  border-radius: 22px;
   background:
-    linear-gradient(115deg,#090e1cf2 35%,#131833dd 100%),
-    url("https://share.zapia.com/ngc3fd11hcwq6y34i5tv19") center/cover;
-  box-shadow:0 12px 40px #00000066;
+    radial-gradient(circle at 50% 30%, rgba(155, 107, 255, 0.14), transparent 65%),
+    linear-gradient(160deg, rgba(17, 25, 51, 0.9), rgba(7, 11, 25, 0.95));
+  color: var(--muted);
+  text-align: center;
 }
-.eyebrow{color:var(--cyan);font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:12px}
-h1{font-size:clamp(32px,7vw,62px);line-height:1.05;margin:10px 0 14px}
-.hero p{max-width:680px;color:#dce4f5;font-size:clamp(15.5px,2vw,18.5px);margin:0 0 12px}
-.note{color:var(--muted);font-size:14px}
-.pill-bar{
-  display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;
-  background:#0d1424cc;border:1px solid #2e4166;border-radius:12px;
-  padding:8px 13px;font-size:13.5px;color:#d6e4ff;margin-top:4px;
-}
-
-.quicklinks{
-  display:flex;gap:8px;overflow-x:auto;padding:16px 0 6px;
-  scrollbar-width:thin;
-}
-.quicklinks a{
-  white-space:nowrap;border:1px solid var(--line);background:#101625;
-  border-radius:999px;padding:7px 12px;font-size:13px;color:#dce5f5;
-  transition:border-color .18s ease, color .18s ease;
-}
-.quicklinks a:hover{border-color:var(--cyan);color:var(--cyan)}
-
-section{padding:30px 0}
-h2{font-size:clamp(23px,4vw,33px);margin:0 0 8px}
-h3{margin:0 0 8px}
-.section-intro{color:var(--muted);margin:0 0 18px}
-
-.selector-row{
-  display:flex;align-items:center;flex-wrap:wrap;gap:12px;
-  margin:16px 0 20px;background:var(--panel);border:1px solid var(--line);
-  padding:14px 16px;border-radius:16px;
-}
-.selector-row label{font-weight:800;color:var(--cyan)}
-select{
-  background:#0b101d;color:var(--text);border:1px solid #455980;
-  border-radius:12px;padding:11px 36px 11px 14px;min-width:240px;flex:1;max-width:360px;
+.ref-sym { color: var(--turq); font-size: 2rem; }
+.ref-card p { margin: 0; font-weight: 700; }
+.ref-tag {
+  padding: 0.25rem 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.72rem;
 }
 
-.game-panel{animation:appear .25s ease both}
-.game-hero{
-  min-height:175px;border:1px solid #3c527a;border-radius:22px;
-  background:linear-gradient(90deg,#070b15f0 25%,#0b122499 100%),var(--art) center/cover;
-  display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:14px;
-  padding:22px;margin-bottom:18px;
+/* ---------- Pagos ---------- */
+.pay-grid { display: grid; grid-template-columns: 1fr; gap: 0.85rem; }
+.pay-card { display: flex; flex-direction: column; gap: 0.5rem; }
+.pay-card .btn { margin-top: auto; }
+.card-icon {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  background: rgba(255, 79, 184, 0.1);
+  color: var(--pink);
+  font-size: 1.25rem;
 }
-.game-brand{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.game-brand img{
-  max-width:175px;max-height:64px;object-fit:contain;
-  filter:drop-shadow(0 4px 12px #000);
+.contact-strip { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1rem; }
+.contact-strip .btn { flex: 1 1 190px; }
+
+/* ---------- Steps / FAQ / policies ---------- */
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; }
+.steps li {
+  display: flex;
+  gap: 0.85rem;
+  padding: 0.95rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(11, 18, 38, 0.8);
 }
-.game-title{font-size:clamp(22px,4vw,30px);font-weight:900}
-.region-alert{
-  background:#1d1230e6;border:1px solid var(--pink);color:#f7d9ff;
-  border-radius:12px;padding:10px 14px;font-size:13.5px;margin-bottom:16px;
+.step-num {
+  flex: 0 0 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--turq), var(--purple));
+  color: #06101e;
+  font-weight: 900;
+}
+.steps h3 { margin-bottom: 0.2rem; }
+.steps p { margin: 0; color: var(--muted); font-size: 0.88rem; }
+
+.faq { display: grid; gap: 0.6rem; }
+.faq details {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(11, 18, 38, 0.82);
+  overflow: hidden;
+}
+.faq summary {
+  padding: 0.9rem 1rem;
+  font-weight: 800;
+  font-size: 0.92rem;
+  cursor: pointer;
+  list-style: none;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: " +"; color: var(--turq); }
+.faq details[open] summary::after { content: " −"; }
+.faq details p { padding: 0 1rem 1rem; margin: 0; color: #ccd9ec; font-size: 0.88rem; }
+
+.policy-disclaimer { color: var(--turq); font-size: 0.9rem; font-weight: 700; }
+.policy-grid { display: grid; grid-template-columns: 1fr; gap: 0.8rem; }
+.policy-card p { color: #c9d6ea; font-size: 0.88rem; margin: 0; }
+.support-card p { max-width: 42rem; }
+
+/* ---------- Footer ---------- */
+.site-footer {
+  margin-top: 3rem;
+  padding: 1.6rem 0 2.2rem;
+  border-top: 1px solid var(--line);
+  background: rgba(3, 5, 12, 0.8);
+}
+.footer-inner p { margin-bottom: 0.4rem; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 0.8rem; }
+.footer-links a { color: var(--muted); font-size: 0.82rem; text-decoration: none; }
+.footer-links a:hover { color: var(--turq); }
+
+/* ---------- Modal ---------- */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+}
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(2, 4, 10, 0.8);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+.modal-card {
+  position: relative;
+  width: min(100%, 440px);
+  max-height: min(90vh, 720px);
+  overflow-y: auto;
+  padding: 1.4rem 1.2rem 1.2rem;
+  border: 1px solid rgba(47, 243, 224, 0.6);
+  border-radius: 20px;
+  background: linear-gradient(160deg, #102141, #0a1024 65%, #170c2a);
+  box-shadow: 0 0 0 1px rgba(255, 79, 184, 0.25), 0 24px 70px rgba(0, 0, 0, 0.7);
+  animation: modalIn 0.22s ease-out both;
+}
+.modal-close {
+  position: absolute;
+  top: 0.7rem;
+  right: 0.7rem;
+  min-height: 38px;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid rgba(255, 79, 184, 0.55);
+  border-radius: 999px;
+  background: rgba(255, 79, 184, 0.12);
+  color: #ffd6ec;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 900;
+  cursor: pointer;
+}
+.modal-card h2 { font-size: 1.45rem; }
+.modal-game { display: flex; align-items: center; gap: 0.7rem; margin: 0.9rem 0; }
+.modal-game img {
+  width: 52px;
+  height: 52px;
+  padding: 0.25rem;
+  object-fit: contain;
+  border-radius: 10px;
+  background: rgba(4, 8, 18, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+.modal-details {
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.modal-details > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.7rem 0.9rem;
+  background: rgba(8, 14, 31, 0.7);
+}
+.modal-details > div + div { border-top: 1px solid var(--line); }
+.modal-details dt { color: var(--muted); font-size: 0.83rem; }
+.modal-details dd { margin: 0; font-weight: 800; text-align: right; }
+.modal-hint { margin: 0.9rem 0; color: var(--muted); font-size: 0.82rem; }
+.modal-actions { display: grid; gap: 0.6rem; }
+.modal-back { width: 100%; margin-top: 0.6rem; }
+
+@keyframes panelIn {
+  from { opacity: 0; transform: translateY(9px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes modalIn {
+  from { opacity: 0; transform: translateY(14px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.card{
-  background:linear-gradient(150deg,#141d30,#0d1320);
-  border:1px solid var(--line);border-radius:var(--radius);padding:18px;
-}
-.package{
-  display:flex;flex-direction:column;min-height:175px;
-  transition:transform .2s ease, border-color .2s ease;
-}
-.package:hover{transform:translateY(-3px);border-color:#4e7d99}
-.package .qty{font-size:19px;font-weight:850;line-height:1.25}
-.package .price{font-size:24px;font-weight:900;color:var(--cyan);margin:6px 0 14px}
-.package .btn{margin-top:auto;width:100%}
-
-/* Paquetes destacados idénticos en los 4 juegos */
-.package.featured{
-  border:2px solid var(--cyan);
-  background:linear-gradient(150deg,#152538,#1c1330);
-  box-shadow:0 0 22px #45f4e533, inset 0 0 18px #ec69ff1a;
-  animation:neonPulse 3.2s ease-in-out infinite alternate;
-}
-.package.featured .qty{font-size:23px;color:#ffffff}
-.package.featured .price{font-size:29px;color:#7ffcf0}
-.badge{
-  display:inline-block;width:fit-content;
-  font-size:11px;color:#071018;background:linear-gradient(90deg,var(--cyan),var(--pink));
-  padding:3px 9px;border-radius:999px;font-weight:900;letter-spacing:.08em;margin-bottom:8px;
-}
-.featured-note{font-size:13px;color:var(--muted);margin-top:12px}
-
-/* Guía plegable por juego */
-details.guide-box{
-  margin-top:18px;border:1px solid #35496e;border-radius:16px;
-  background:#0e1524;overflow:hidden;
-}
-details.guide-box summary{
-  cursor:pointer;padding:15px 18px;font-weight:800;color:var(--cyan);
-  list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;
-}
-details.guide-box summary::-webkit-details-marker{display:none}
-.guide-body{padding:0 18px 18px;color:#d2dcef;border-top:1px solid #1f2c45}
-.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0}
-.flow span{
-  background:#152036;border:1px solid #3b527a;border-radius:10px;
-  padding:8px 12px;font-size:14px;font-weight:650;
-}
-.flow b{color:var(--pink)}
-.checklist{padding-left:20px;margin:10px 0 0}
-.checklist li{margin-bottom:6px}
-
-/* Avisos de promociones */
-.promo-card{
-  border:1px solid #7d59b8;
-  background:linear-gradient(130deg,#211338,#101727);
-  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;
-}
-.avail-banner{
-  margin-top:14px;padding:13px 16px;border-radius:14px;
-  border:1px solid #2b4559;background:#0d1c24;color:#c9f4ef;font-size:14px;
+/* ---------- Tablet / desktop ---------- */
+@media (min-width: 520px) {
+  .packages { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ref-card { flex-basis: 45%; }
+  .pay-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-/* Carrusel de referencias */
-.carousel{
-  display:flex;gap:14px;overflow-x:auto;padding:6px 2px 16px;
-  scroll-snap-type:x mandatory;
+@media (min-width: 760px) {
+  body { background-attachment: fixed; }
+  .hero { padding: 4.5rem 0 3rem; }
+  .hero-lede { font-size: 1.15rem; }
+  .game-hero { min-height: 280px; padding: 1.8rem; }
+  .game-logo { width: 110px; height: 90px; }
+  .game-body { padding-top: 1.3rem; }
+  .section, .store-section { padding-top: 3rem; }
+  .ref-card { flex-basis: 300px; min-height: 250px; }
+  .policy-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
-.ref-slot{
-  flex:0 0 min(320px,82vw);height:210px;
-  border:1.5px dashed #5d7096;border-radius:22px;
-  background:linear-gradient(145deg,#121b2e,#0b101d);
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  text-align:center;padding:20px;color:#9eb0cf;scroll-snap-align:start;
-}
-.ref-slot strong{color:#e6efff;font-size:16px;margin-bottom:6px}
 
-.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.steps-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.step-num{color:var(--cyan);font-weight:900;font-size:13px;letter-spacing:.08em}
+@media (min-width: 980px) {
+  .packages { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .game-hero { min-height: 320px; }
+}
 
-.faq details{border:1px solid var(--line);border-radius:14px;background:var(--panel);margin:10px 0}
-.faq summary{padding:15px;cursor:pointer;font-weight:750}
-.faq p{padding:0 15px 15px;margin:0;color:#c5d1e6}
-
-footer{padding:28px 0 48px;border-top:1px solid var(--line);color:var(--muted)}
-.legal details{border:1px solid var(--line);border-radius:14px;background:#0d1320;margin:10px 0}
-.legal summary{padding:14px 16px;cursor:pointer;font-weight:750;color:var(--text)}
-.legal p{padding:0 16px 16px;margin:0;color:#b8c5db;font-size:14.5px}
-
-/* Modal / Resumen de compra */
-.modal-backdrop{
-  position:fixed;inset:0;z-index:50;background:#03050be0;
-  display:none;align-items:center;justify-content:center;padding:16px;
-}
-.modal-backdrop.open{display:flex;animation:fadeIn .18s ease}
-.modal{
-  width:min(470px,100%);background:#111a2d;border:1.5px solid var(--cyan);
-  border-radius:22px;padding:22px;box-shadow:0 0 32px #45f4e52e;
-  animation:appear .22s ease;
-}
-.modal-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.modal h3{font-size:22px;margin:0}
-.close-btn{
-  border:1px solid #596c8f;background:#1a253b;color:#fff;
-  border-radius:10px;padding:8px 12px;cursor:pointer;font-weight:800;
-}
-.summary-box{
-  padding:15px;margin:16px 0;border-radius:14px;
-  background:#0a101d;border:1px solid #283959;color:#e3ecfa;line-height:1.65;
-}
-.modal-actions{display:grid;gap:10px}
-.modal-actions .btn{width:100%}
-
-@keyframes appear{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
-@keyframes fadeIn{from{opacity:0}to{opacity:1}}
-@keyframes neonPulse{to{box-shadow:0 0 26px #45f4e54d, inset 0 0 22px #ec69ff2b}}
-
-@media(max-width:860px){
-  .steps-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@media(max-width:760px){
-  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .cols{grid-template-columns:1fr}
-  .hero{padding-top:22px}
-  .game-hero{min-height:150px}
-}
-@media(max-width:440px){
-  .grid,.steps-grid{grid-template-columns:1fr}
-  .package{min-height:145px}
-  .nav .btn{padding:8px 10px;font-size:12.5px}
-}
-@media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{
-    scroll-behavior:auto!important;
-    animation-duration:.01ms!important;
-    animation-iteration-count:1!important;
-    transition-duration:.01ms!important;
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
   }
 }
-</style>
+  </style>
 </head>
 <body>
+  <a class="skip-link" href="#tienda">Saltar a la tienda</a>
 
-<header>
-  <div class="wrap nav">
-    <a class="brand" href="#"><span>ᯓ★</span> RECARGAS NEXUS</a>
-    <a class="btn small" href="https://wa.me/529322039797" target="_blank" rel="noopener">⌁ Soporte WhatsApp</a>
+  <header class="site-header">
+    <div class="header-inner container">
+      <a class="brand" href="#inicio" aria-label="Recargas Nexus, ir al inicio">
+        <span class="brand-mark" aria-hidden="true">ᯓ★</span>
+        <span class="brand-name">RECARGAS <span>NEXUS</span></span>
+      </a>
+      <a class="btn btn-wa btn-sm" id="headerWa" href="https://wa.me/529322039797" target="_blank" rel="noopener">
+        Soporte por WhatsApp
+      </a>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-inner">
+        <p class="eyebrow">✦ TIENDA GAMER · MÉXICO ✦</p>
+        <h1 id="hero-title">Tu próxima partida empieza aquí.</h1>
+        <p class="hero-lede">Diamantes, bonos y oro para tus juegos favoritos, con precios en pesos mexicanos.</p>
+        <p class="hero-meta">⌁ Transferencia y Binance en USDT · Atención 24 horas ✦</p>
+        <div class="hero-orbit" aria-hidden="true">⟡ <span>⌘</span> ✧ <span>⌖</span> ✦</div>
+      </div>
+    </section>
+
+    <section class="store-section container" id="tienda" aria-labelledby="tienda-title">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">⌖ ELIGE TU JUEGO</p>
+          <h2 id="tienda-title">Recargas disponibles</h2>
+        </div>
+        <p class="section-hint">Un juego a la vez, sin enredos ✧</p>
+      </div>
+
+      <div class="game-switcher" role="tablist" aria-label="Seleccionar juego">
+        <button type="button" class="game-tab is-active" role="tab" aria-selected="true" aria-controls="gamePanel" data-game="freefire">
+          <img src="./ff-logo.jpg" alt="">
+          <span>Free Fire</span>
+        </button>
+        <button type="button" class="game-tab" role="tab" aria-selected="false" aria-controls="gamePanel" data-game="arena" tabindex="-1">
+          <img src="./arena-logo.jpg" alt="">
+          <span>Arena Breakout</span>
+        </button>
+        <button type="button" class="game-tab" role="tab" aria-selected="false" aria-controls="gamePanel" data-game="infinite" tabindex="-1">
+          <img src="./infinite-logo.jpg" alt="">
+          <span>Arena Breakout Infinite</span>
+        </button>
+        <button type="button" class="game-tab" role="tab" aria-selected="false" aria-controls="gamePanel" data-game="blood" tabindex="-1">
+          <img src="./blood-logo.jpg" alt="">
+          <span>Blood Strike</span>
+        </button>
+      </div>
+
+      <nav class="quick-nav" aria-label="Ir a una sección">
+        <a href="#promociones">Promociones</a>
+        <a href="#referencias">Referencias</a>
+        <a href="#pagos">Pagos</a>
+        <a href="#como-comprar">Cómo comprar</a>
+        <a href="#preguntas">Preguntas</a>
+        <a href="#politicas">Políticas</a>
+        <a href="#sorteos">Sorteos</a>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#soporte">Soporte</a>
+      </nav>
+
+      <div id="gamePanel" class="game-panel-host" role="tabpanel" aria-live="polite"></div>
+    </section>
+
+    <section class="section container" id="promociones" aria-labelledby="promo-title">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">✦ PROMOCIONES</p>
+          <h2 id="promo-title">Avisos de promociones</h2>
+        </div>
+      </div>
+      <div class="promo-card">
+        <span class="promo-icon" aria-hidden="true">⌁</span>
+        <div>
+          <h3>Próximamente: avisos de promociones</h3>
+          <p>Ahora mismo no hay promociones activas. Cuando las tengamos, las publicaremos aquí.</p>
+          <p class="muted">Las promociones son solo para personas que ya hayan realizado una compra previa en Recargas Nexus.</p>
+        </div>
+      </div>
+      <a class="btn btn-wa" id="promoWa" href="https://wa.me/529322039797" target="_blank" rel="noopener">
+        Preguntar por promociones en WhatsApp
+      </a>
+    </section>
+
+    <p class="notice container">⌖ Disponibilidad: confirmamos cada recarga por WhatsApp antes de pagar. Todos los precios están en pesos mexicanos (MXN).</p>
+
+    <section class="section container" id="referencias" aria-labelledby="ref-title">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">⟡ REFERENCIAS</p>
+          <h2 id="ref-title">Lo que dice la comunidad</h2>
+        </div>
+        <p class="section-hint">Desliza de izquierda a derecha →</p>
+      </div>
+      <div class="carousel" tabindex="0" aria-label="Espacios para futuras capturas de referencias">
+        <article class="ref-card"><span class="ref-sym" aria-hidden="true">✧</span><p>Espacio para captura real</p><span class="ref-tag">Próximamente</span></article>
+        <article class="ref-card"><span class="ref-sym" aria-hidden="true">⟡</span><p>Espacio para captura real</p><span class="ref-tag">Próximamente</span></article>
+        <article class="ref-card"><span class="ref-sym" aria-hidden="true">✦</span><p>Espacio para captura real</p><span class="ref-tag">Próximamente</span></article>
+        <article class="ref-card"><span class="ref-sym" aria-hidden="true">⌁</span><p>Espacio para captura real</p><span class="ref-tag">Próximamente</span></article>
+        <article class="ref-card"><span class="ref-sym" aria-hidden="true">⌖</span><p>Espacio para captura real</p><span class="ref-tag">Próximamente</span></article>
+        <article class="ref-card"><span class="ref-sym" aria-hidden="true">⌘</span><p>Espacio para captura real</p><span class="ref-tag">Próximamente</span></article>
+      </div>
+      <p class="muted">Por ahora son espacios vacíos: no inventamos opiniones ni ventas. Al agregar capturas reales, protege nombres, teléfonos, IDs, folios, QR y datos bancarios, y publícalas solo con permiso.</p>
+    </section>
+
+    <section class="section container" id="pagos" aria-labelledby="pagos-title">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">⌘ PAGOS Y CONTACTO</p>
+          <h2 id="pagos-title">Cómo pagar</h2>
+        </div>
+      </div>
+      <div class="pay-grid">
+        <article class="card pay-card">
+          <span class="card-icon" aria-hidden="true">⟡</span>
+          <h3>Transferencia</h3>
+          <p>Spin by OXXO. Aquí no publicamos cuenta, CLABE ni titular: los datos vigentes se confirman por WhatsApp.</p>
+          <a class="btn btn-outline" id="payTransferWa" href="https://wa.me/529322039797" target="_blank" rel="noopener">Pedir datos para transferencia</a>
+        </article>
+        <article class="card pay-card">
+          <span class="card-icon" aria-hidden="true">⌁</span>
+          <h3>Binance</h3>
+          <p>Pago en USDT. El QR, los datos vigentes, la red y el monto exacto se confirman por WhatsApp.</p>
+          <a class="btn btn-outline" id="payBinanceWa" href="https://wa.me/529322039797" target="_blank" rel="noopener">Pedir datos de Binance</a>
+        </article>
+      </div>
+      <div class="contact-strip">
+        <a class="btn btn-wa" href="https://wa.me/529322039797" target="_blank" rel="noopener">Soporte por WhatsApp</a>
+        <a class="btn btn-ghost" href="https://chat.whatsapp.com/J25RhTOtjOQ4S8P2dtDjWs?s=cl&p=a&iam=2" target="_blank" rel="noopener">Grupo de WhatsApp</a>
+      </div>
+      <p class="notice">✦ La recarga se gestiona solo después de recibir y confirmar el comprobante y el ID correcto. Nunca te pedimos contraseñas ni códigos.</p>
+    </section>
+
+    <section class="section container" id="como-comprar" aria-labelledby="pasos-title">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">✦ CÓMO COMPRAR</p>
+          <h2 id="pasos-title">Cuatro pasos y listo</h2>
+        </div>
+      </div>
+      <ol class="steps">
+        <li><span class="step-num">1</span><div><h3>Elige tu juego</h3><p>Selecciona el juego y el paquete que quieres recargar.</p></div></li>
+        <li><span class="step-num">2</span><div><h3>Confirma por WhatsApp</h3><p>Envía el mensaje con tu paquete y escribe tu ID. Confirmamos juego, región y precio.</p></div></li>
+        <li><span class="step-num">3</span><div><h3>Paga como te quede mejor</h3><p>Transferencia por Spin by OXXO o Binance en USDT. Los datos se dan por WhatsApp.</p></div></li>
+        <li><span class="step-num">4</span><div><h3>Recibe tu recarga</h3><p>Después de confirmar el pago y el ID, gestionamos tu recarga.</p></div></li>
+      </ol>
+    </section>
+
+    <section class="section container" id="preguntas" aria-labelledby="faq-title">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">⌖ PREGUNTAS FRECUENTES</p>
+          <h2 id="faq-title">Resolvemos dudas</h2>
+        </div>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>¿Dónde encuentro mi ID?</summary>
+          <p>Dentro de cada juego hay una guía plegable con los pasos. Solo se muestra la del juego que elegiste. Recuerda: nunca compartas contraseñas ni códigos.</p>
+        </details>
+        <details>
+          <summary>¿Cómo hago la compra?</summary>
+          <p>Elige el paquete, toca <strong>Comprar</strong> y envíanos el mensaje prellenado por WhatsApp con tu ID. Confirmamos los detalles antes de que pagues.</p>
+        </details>
+        <details>
+          <summary>¿Cuánto tarda la recarga?</summary>
+          <p>La entrega estimada es de 1 a 3 minutos después de confirmar el pago y el ID correcto.</p>
+        </details>
+        <details>
+          <summary>¿Tuve un problema con mi recarga?</summary>
+          <p>Escríbenos por WhatsApp desde el botón de soporte. Atención 24 horas para revisar tu caso.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="section container" id="sorteos" aria-labelledby="sorteos-title">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">✦ SORTEOS</p>
+          <h2 id="sorteos-title">Sorteos y promociones del grupo</h2>
+        </div>
+      </div>
+      <div class="card simple-card">
+        <p>Tenemos un grupo de WhatsApp donde compartimos avisos, sorteos y promociones. Cuando haya algo, publicaremos ahí las fechas, las condiciones y los detalles.</p>
+        <p class="muted">Por ahora no hay premios ni resultados confirmados: no anunciamos nada que aún no esté definido.</p>
+        <a class="btn btn-ghost" href="https://chat.whatsapp.com/J25RhTOtjOQ4S8P2dtDjWs?s=cl&p=a&iam=2" target="_blank" rel="noopener">Unirme al grupo ⟡</a>
+      </div>
+    </section>
+
+    <section class="section container" id="nosotros" aria-labelledby="nosotros-title">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">⟡ NOSOTROS</p>
+          <h2 id="nosotros-title">Sobre Recargas Nexus</h2>
+        </div>
+      </div>
+      <div class="card simple-card">
+        <p>Somos una tienda gamer mexicana e <strong>independiente</strong>. Ayudamos a conseguir diamantes, bonos y oro para tus juegos favoritos con atención directa por WhatsApp.</p>
+        <p class="muted">No estamos afiliados a las compañías desarrolladoras de los juegos mencionados. Los nombres y marcas pertenecen a sus respectivos dueños.</p>
+      </div>
+    </section>
+
+    <section class="section container" id="soporte" aria-labelledby="soporte-title">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">⌘ SOPORTE</p>
+          <h2 id="soporte-title">Estamos al pendiente</h2>
+        </div>
+      </div>
+      <div class="card simple-card support-card">
+        <p><strong>Atención por WhatsApp 24 horas.</strong> Entrega estimada de 1 a 3 minutos después de confirmar el pago.</p>
+        <a class="btn btn-wa" id="supportWa" href="https://wa.me/529322039797" target="_blank" rel="noopener">Escribir a soporte</a>
+      </div>
+    </section>
+
+    <section class="section container" id="politicas" aria-labelledby="politicas-title">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">✦ POLÍTICAS</p>
+          <h2 id="politicas-title">Términos, reembolsos y privacidad</h2>
+        </div>
+      </div>
+      <p class="policy-disclaimer">Estas son políticas informativas y no limitan los derechos legales del consumidor.</p>
+      <div class="policy-grid">
+        <article class="card policy-card">
+          <h3>⌖ Términos</h3>
+          <p>Las recargas se gestionan con la información confirmada por WhatsApp: juego, región o servidor cuando aplique, paquete, precio e ID del jugador. La disponibilidad se confirma antes del pago.</p>
+        </article>
+        <article class="card policy-card">
+          <h3>⌁ Reembolsos</h3>
+          <p>Si algo no sale como esperabas, escríbenos por WhatsApp para revisar el caso. Cada situación se evalúa de acuerdo con la información de la compra y con tus derechos como consumidor.</p>
+        </article>
+        <article class="card policy-card">
+          <h3>⌘ Privacidad</h3>
+          <p>Solo usamos los datos que nos compartes para gestionar tu compra. No publicamos tus datos personales ni tus capturas sin permiso. Nunca te pedimos contraseñas ni códigos.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><span aria-hidden="true">ᯓ★</span> RECARGAS NEXUS</p>
+      <p class="muted">Tienda independiente · Precios en MXN · <span id="year">2026</span></p>
+      <div class="footer-links">
+        <a href="#promociones">Promociones</a>
+        <a href="#pagos">Pagos</a>
+        <a href="#soporte">Soporte</a>
+        <a href="#politicas">Políticas</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal" id="compraModal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button type="button" class="modal-close" data-close>× Cerrar</button>
+      <p class="eyebrow">✦ RESUMEN DE COMPRA</p>
+      <h2 id="modalTitle">Tu recarga</h2>
+      <div class="modal-game">
+        <img id="modalLogo" src="" alt="">
+        <strong id="modalGame"></strong>
+      </div>
+      <dl class="modal-details">
+        <div><dt>Paquete</dt><dd id="modalPackage"></dd></div>
+        <div><dt>Precio</dt><dd id="modalPrice"></dd></div>
+        <div id="modalRegionRow" hidden><dt>Región</dt><dd id="modalRegion"></dd></div>
+      </dl>
+      <p class="modal-hint">⌘ En el mensaje puedes escribir tu ID. Nunca compartas contraseñas ni códigos.</p>
+      <div class="modal-actions">
+        <a class="btn btn-wa" id="modalTransfer" href="https://wa.me/529322039797" target="_blank" rel="noopener">Transferencia · Spin by OXXO</a>
+        <a class="btn btn-binance" id="modalBinance" href="https://wa.me/529322039797" target="_blank" rel="noopener">Binance · USDT</a>
+      </div>
+      <button type="button" class="btn btn-ghost modal-back" data-close>Volver a la tienda</button>
+    </div>
   </div>
-</header>
 
-<main class="wrap">
-  <!-- HERO -->
-  <div class="hero">
-    <div class="hero-box">
-      <div class="eyebrow">✦ Tienda gamer en México ✧</div>
-      <h1>ᯓ★ RECARGAS NEXUS</h1>
-      <p>Tu próxima partida empieza aquí. Diamantes, bonos y oro para tus juegos favoritos, con precios en pesos mexicanos.</p>
-      <div class="pill-bar">⟡ Transferencia y Binance en USDT · Atención 24 horas ⌖</div>
-    </div>
+  <script>
+const WA_URL = "https://wa.me/529322039797";
 
-    <!-- BOTONES COMPACTOS DE NAVEGACIÓN -->
-    <nav class="quicklinks" aria-label="Navegación rápida">
-      <a href="#promociones">✦ Promociones</a>
-      <a href="#referencias">✧ Referencias</a>
-      <a href="#pagos">⟡ Pagos</a>
-      <a href="#como-comprar">⌘ Cómo comprar</a>
-      <a href="#preguntas">⌁ Preguntas</a>
-      <a href="#politicas">⌖ Políticas</a>
-      <a href="#sorteos">ᯓ★ Sorteos</a>
-      <a href="#nosotros">✦ Nosotros</a>
-      <a href="#soporte">✧ Soporte</a>
-    </nav>
-  </div>
+const PROMO_MESSAGE =
+  "⋆｡°✩ ᯓ★ ¡Hola! ✧ Quisiera saber qué promociones están vigentes en Recargas Nexus. ¿Me compartes los detalles, fechas y condiciones? ⌁ Muchas gracias ✦";
 
-  <!-- CATÁLOGO DE JUEGOS -->
-  <section id="catalogo">
-    <h2>⌘ Elige tu juego y paquete</h2>
-    <p class="section-intro">Selecciona un juego para ver sus paquetes vigentes en pesos mexicanos (MXN) y su guía para ubicar tu ID.</p>
+const SUPPORT_MESSAGE =
+  "⋆｡°✩ ᯓ★ ¡Hola! 🎮 ✧ Necesito soporte con una compra en Recargas Nexus. ⌁ ¿Me puedes ayudar? ✦";
 
-    <div class="selector-row">
-      <label for="gameSelect">⌖ Juego activo:</label>
-      <select id="gameSelect" aria-label="Seleccionar juego">
-        <option value="ff">Free Fire</option>
-        <option value="ab">Arena Breakout</option>
-        <option value="abi">Arena Breakout Infinite</option>
-        <option value="bs">Blood Strike</option>
-      </select>
-    </div>
+const TRANSFER_MESSAGE =
+  "⋆｡°✩ ᯓ★ ¡Hola! 🎮 ✧ Quisiera pedir los datos vigentes para transferencia por Spin by OXXO. ⌘ ¿Me confirmas también el monto exacto en MXN? ⌁ Muchas gracias ✦";
 
-    <div id="gameContainer" class="game-panel"></div>
-  </section>
+const BINANCE_MESSAGE =
+  "⋆｡°✩ ᯓ★ ¡Hola! 🎮 ✧ Quisiera pedir el QR/datos vigentes de Binance. ⌖ ¿Me confirmas el monto exacto en USDT y la red a usar? ⌁ Muchas gracias ✦";
 
-  <!-- AVISOS DE PROMOCIONES (INMEDIATAMENTE DESPUÉS DE PAQUETES Y GUÍAS) -->
-  <section id="promociones">
-    <h2>✦ Avisos de promociones</h2>
-    <div class="card promo-card">
-      <div>
-        <h3>Próximamente: avisos de promociones</h3>
-        <p class="note" style="margin:6px 0 0">Las promociones son exclusivas para personas que ya hayan realizado al menos una compra previa en Recargas Nexus.</p>
-      </div>
-      <a class="btn pink" id="promoWaBtn" target="_blank" rel="noopener">Preguntar por promociones en WhatsApp</a>
-    </div>
-
-    <div class="avail-banner">
-      ⌁ <strong>Aviso de disponibilidad:</strong> Todos los precios están expresados en pesos mexicanos (MXN). Confirma disponibilidad y datos vigentes por WhatsApp antes de realizar tu pago.
-    </div>
-  </section>
-
-  <!-- REFERENCIAS DE CLIENTES -->
-  <section id="referencias">
-    <h2>✧ Referencias de clientes</h2>
-    <p class="section-intro">Espacio reservado para futuras capturas verificadas. Por privacidad, los nombres, teléfonos, IDs, folios, QR y datos bancarios siempre se protegen y solo se publican con permiso.</p>
-    <div class="carousel" aria-label="Carrusel de referencias">
-      <div class="ref-slot">
-        <strong>⌖ Espacio disponible #1</strong>
-        <span>Próximamente: captura real autorizada por cliente</span>
-      </div>
-      <div class="ref-slot">
-        <strong>⌖ Espacio disponible #2</strong>
-        <span>Próximamente: captura real autorizada por cliente</span>
-      </div>
-      <div class="ref-slot">
-        <strong>⌖ Espacio disponible #3</strong>
-        <span>Próximamente: captura real autorizada por cliente</span>
-      </div>
-      <div class="ref-slot">
-        <strong>⌖ Espacio disponible #4</strong>
-        <span>Próximamente: captura real autorizada por cliente</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- PAGOS Y CONTACTO -->
-  <section id="pagos">
-    <h2>⟡ Datos de pago y contacto</h2>
-    <p class="section-intro">Aceptamos <strong>transferencia por Spin by OXXO</strong> y <strong>Binance en USDT</strong>. Por seguridad, no publicamos cuentas, CLABE, QR ni redes en esta página; solicítalos directamente en WhatsApp.</p>
-
-    <div class="cols">
-      <div class="card">
-        <h3>Transferencia (Spin by OXXO)</h3>
-        <p class="note">Solicita los datos vigentes y confirma el monto exacto en MXN antes de transferir.</p>
-        <a class="btn" id="payTransferBtn" target="_blank" rel="noopener">Pedir datos para transferencia</a>
-      </div>
-
-      <div class="card">
-        <h3>Binance (USDT)</h3>
-        <p class="note">Solicita el QR o datos vigentes, además del monto exacto en USDT y la red correspondiente.</p>
-        <a class="btn pink" id="payBinanceBtn" target="_blank" rel="noopener">Pedir datos de Binance</a>
-      </div>
-    </div>
-
-    <div class="card" style="margin-top:14px">
-      <p style="margin:0 0 10px"><strong>Importante:</strong> La recarga se gestiona únicamente después de recibir y confirmar tu comprobante de pago y tu ID correcto. Nunca te pediremos contraseñas ni códigos de acceso.</p>
-      <div style="display:flex;flex-wrap:wrap;gap:10px">
-        <a class="btn primary" href="https://wa.me/529322039797" target="_blank" rel="noopener">⌁ WhatsApp de soporte</a>
-        <a class="btn" href="https://chat.whatsapp.com/J25RhTOtjOQ4S8P2dtDjWs?s=cl&p=a&iam=2" target="_blank" rel="noopener">ᯓ★ Unirme al grupo de WhatsApp</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- CÓMO COMPRAR -->
-  <section id="como-comprar">
-    <h2>⌘ Cómo comprar</h2>
-    <div class="steps-grid">
-      <div class="card">
-        <div class="step-num">PASO 01 ✦</div>
-        <h3>Elige tu juego</h3>
-        <p class="note">Selecciona tu juego y el paquete que deseas recargar.</p>
-      </div>
-      <div class="card">
-        <div class="step-num">PASO 02 ✧</div>
-        <h3>Toca Comprar</h3>
-        <p class="note">Elige Transferencia o Binance en el resumen para abrir WhatsApp con tu pedido armado.</p>
-      </div>
-      <div class="card">
-        <div class="step-num">PASO 03 ⟡</div>
-        <h3>Escribe tu ID y paga</h3>
-        <p class="note">Agrega tu ID (y región si aplica), solicita los datos de pago vigentes y envía tu comprobante.</p>
-      </div>
-      <div class="card">
-        <div class="step-num">PASO 04 ⌖</div>
-        <h3>Recibe tu recarga</h3>
-        <p class="note">Al confirmar pago e ID, procesamos tu recarga en un tiempo estimado de 1 a 3 minutos.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- PREGUNTAS FRECUENTES -->
-  <section id="preguntas" class="faq">
-    <h2>⌁ Preguntas frecuentes</h2>
-    <details>
-      <summary>¿Qué datos necesito para recargar?</summary>
-      <p>Solo tu ID de jugador (y tu región en el caso de Free Fire: LATAM o Brasil). Jamás necesitas dar tu correo, contraseña ni códigos de verificación.</p>
-    </details>
-    <details>
-      <summary>¿Cómo funciona el pedido por WhatsApp?</summary>
-      <p>Al elegir tu paquete y método de pago, se prepara un mensaje con los detalles de tu compra. Tú escribes tu ID antes de enviarlo y confirmamos contigo los datos de pago vigentes.</p>
-    </details>
-    <details>
-      <summary>¿Cuánto tarda en acreditarse mi recarga?</summary>
-      <p>El tiempo estimado de entrega es de 1 a 3 minutos una vez que recibimos y confirmamos tu comprobante de pago y tu ID correcto.</p>
-    </details>
-    <details>
-      <summary>¿Qué hago si tuve un problema o duda con una recarga?</summary>
-      <p>Escríbenos de inmediato al WhatsApp de soporte (+52 932 203 9797) con tu comprobante y el ID enviado para revisar el estatus de tu pedido.</p>
-    </details>
-  </section>
-
-  <!-- SORTEOS -->
-  <section id="sorteos">
-    <h2>ᯓ★ Sorteos y comunidad</h2>
-    <div class="card">
-      <p style="margin:0 0 12px">En nuestro grupo oficial de WhatsApp compartimos avisos de disponibilidad, dinámicas, sorteos cuando se organizan y novedades para clientes de Recargas Nexus. Las dinámicas y condiciones se anuncian directamente dentro del grupo.</p>
-      <a class="btn" href="https://chat.whatsapp.com/J25RhTOtjOQ4S8P2dtDjWs?s=cl&p=a&iam=2" target="_blank" rel="noopener">✧ Entrar al grupo de WhatsApp</a>
-    </div>
-  </section>
-
-  <!-- SOBRE NOSOTROS Y SOPORTE -->
-  <section id="nosotros">
-    <div class="cols">
-      <div class="card">
-        <h2>✦ Sobre Recargas Nexus</h2>
-        <p class="note">Recargas Nexus es una tienda gamer independiente enfocada en ofrecer recargas digitales con atención directa en México, precios claros en MXN y comunicación transparente por WhatsApp.</p>
-      </div>
-      <div class="card" id="soporte">
-        <h2>✧ Soporte 24 horas</h2>
-        <p class="note">Atención por WhatsApp las 24 horas. Entrega estimada de <strong>1 a 3 minutos</strong> después de confirmar tu pago e ID.</p>
-        <a class="btn primary" href="https://wa.me/529322039797" target="_blank" rel="noopener">⌁ Contactar soporte</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- POLÍTICAS -->
-  <section id="politicas" class="legal">
-    <h2>⌖ Políticas informativas</h2>
-    <p class="section-intro">Estas políticas son de carácter informativo y no limitan ni sustituyen los derechos legales que corresponden al consumidor conforme a la legislación aplicable.</p>
-
-    <details>
-      <summary>Términos del servicio</summary>
-      <p>Los precios están publicados en pesos mexicanos (MXN) y pueden actualizarse según disponibilidad. Todo pedido requiere confirmación previa por WhatsApp y validación del comprobante de pago junto con el ID proporcionado por el cliente.</p>
-    </details>
-    <details>
-      <summary>Política de reembolsos</summary>
-      <p>Una vez acreditada correctamente la recarga en el ID confirmado por el cliente, el servicio digital se considera entregado. Si el pago no pudo procesarse por falta de disponibilidad u otro motivo atribuible al servicio antes de la entrega, se gestiona la devolución o alternativa acordada con el cliente, respetando sus derechos como consumidor.</p>
-    </details>
-    <details>
-      <summary>Aviso de privacidad</summary>
-      <p>Los datos proporcionados (como tu ID de jugador y comprobante de pago) se utilizan exclusivamente para gestionar y acreditar tu recarga. No solicitamos contraseñas y protegemos toda información sensible en cualquier referencia publicada.</p>
-    </details>
-  </section>
-</main>
-
-<footer>
-  <div class="wrap">
-    <strong>ᯓ★ RECARGAS NEXUS</strong> · Tienda gamer independiente en México · Atención 24 horas
-  </div>
-</footer>
-
-<!-- MODAL RESUMEN DE COMPRA -->
-<div id="orderModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalHeading">
-  <div class="modal">
-    <div class="modal-top">
-      <h3 id="modalHeading">ᯓ★ Resumen de pedido</h3>
-      <button type="button" class="close-btn" id="closeModalBtn">× Cerrar</button>
-    </div>
-    <div id="orderSummary" class="summary-box"></div>
-    <p class="note" style="margin:0 0 12px">Elige tu método de pago para abrir WhatsApp con tu pedido listo (tú decides cuándo enviarlo y podrás escribir tu ID antes de mandar el mensaje):</p>
-    <div class="modal-actions">
-      <a id="waTransferBtn" class="btn primary" href="#" target="_blank" rel="noopener">⟡ Continuar con Transferencia</a>
-      <a id="waBinanceBtn" class="btn pink" href="#" target="_blank" rel="noopener">✦ Continuar con Binance (USDT)</a>
-    </div>
-  </div>
-</div>
-
-<script>
-const WA_NUMBER = "529322039797";
-
-const GAMES = {
-  ff: {
+const games = {
+  freefire: {
     name: "Free Fire",
-    art: "https://share.zapia.com/ngc3fd11hcwq6y34i5tv19",
-    logo: "https://share.zapia.com/gocmjyakawx7f3fck711et",
-    regionNote: "Solo cuentas LATAM y Brasil · Recuerda indicar tu región en el pedido.",
-    hasRegion: true,
-    guideSteps: ["Lobby", "Foto de perfil arriba a la izquierda", "Copiar ID debajo del nombre"],
-    guideNote: "Los pasos pueden variar según actualizaciones del juego. Nunca compartas contraseñas ni códigos.",
-    packages: [
-      { qty: "110 diamantes", price: "$20 MXN", featured: false },
-      { qty: "341 diamantes", price: "$60 MXN", featured: false },
-      { qty: "572 diamantes", price: "$90 MXN", featured: false },
-      { qty: "1,166 diamantes", price: "$160 MXN", featured: false },
-      { qty: "2,398 diamantes", price: "$300 MXN", featured: true },
-      { qty: "6,160 diamantes", price: "$700 MXN", featured: false }
-    ]
+    coin: "diamantes",
+    art: "./ff-bg.jpg",
+    logo: "./ff-logo.jpg",
+    desc: "Diamantes para tu inventario y tus skins favoritas.",
+    region: "Solo cuentas LATAM y Brasil; pide indicar la región en el pedido.",
+    regionShort: "LATAM o Brasil (escribe tu región/servidor)",
+    featured: "2,398 diamantes",
+    packs: [
+      { qty: "110 diamantes", price: "$20" },
+      { qty: "341 diamantes", price: "$60" },
+      { qty: "572 diamantes", price: "$90" },
+      { qty: "1,166 diamantes", price: "$160" },
+      { qty: "2,398 diamantes", price: "$300" },
+      { qty: "6,160 diamantes", price: "$700" }
+    ],
+    guide: {
+      flow: ["Lobby", "Foto de perfil", "Copiar ID"],
+      text: "Desde el lobby, toca tu foto de perfil arriba a la izquierda. Debajo de tu nombre verás tu ID y la opción para copiarlo.",
+      extra: ""
+    }
   },
-  ab: {
+  arena: {
     name: "Arena Breakout",
-    art: "https://share.zapia.com/r81faldnpnaj3xc8uuvpr6",
-    logo: "https://share.zapia.com/b26tg1hn8cvunoqv5fkefn",
-    regionNote: "",
-    hasRegion: false,
-    guideSteps: ["Lobby", "Avatar / Perfil", "Buscar y copiar User ID"],
-    guideNote: "La ubicación exacta puede variar ligeramente según la versión. Nunca compartas contraseñas ni códigos.",
-    packages: [
-      { qty: "60 +8 bonos", price: "$18 MXN", featured: false },
-      { qty: "310 +25 bonos", price: "$85 MXN", featured: false },
-      { qty: "630 +45 bonos", price: "$175 MXN", featured: true },
-      { qty: "1,580 +110 bonos", price: "$425 MXN", featured: false },
-      { qty: "3,200 +200 bonos", price: "$855 MXN", featured: false },
-      { qty: "6,500 +320 bonos", price: "$1,600 MXN", featured: false }
-    ]
+    coin: "bonos",
+    art: "./arena-bg.jpg",
+    logo: "./arena-logo.jpg",
+    desc: "Bonos para entrar al campo con todo.",
+    region: "",
+    regionShort: "",
+    featured: "630 +45 bonos",
+    packs: [
+      { qty: "60 +8 bonos", price: "$18" },
+      { qty: "310 +25 bonos", price: "$85" },
+      { qty: "630 +45 bonos", price: "$175" },
+      { qty: "1,580 +110 bonos", price: "$425" },
+      { qty: "3,200 +200 bonos", price: "$855" },
+      { qty: "6,500 +320 bonos", price: "$1,600" }
+    ],
+    guide: {
+      flow: ["Lobby", "Avatar / perfil", "Copiar User ID"],
+      text: "Entra al lobby, abre tu avatar o perfil y busca el User ID. Cópialo desde ahí.",
+      extra: ""
+    }
   },
-  abi: {
+  infinite: {
     name: "Arena Breakout Infinite",
-    art: "https://share.zapia.com/ziphd1fgliiqehezr2bhkx",
-    logo: "https://share.zapia.com/pdjm8tnfm4c8dmatwhs8q8",
-    regionNote: "",
-    hasRegion: false,
-    guideSteps: ["Perfil desde el lobby", "Buscar User ID / ID de jugador", "Copiar ID"],
-    guideNote: "La interfaz puede variar según la versión del cliente. Nunca compartas contraseñas ni códigos.",
-    packages: [
-      { qty: "60 Bonds", price: "$20 MXN", featured: false },
-      { qty: "335 Bonds", price: "$100 MXN", featured: false },
-      { qty: "675 Bonds", price: "$190 MXN", featured: true },
-      { qty: "1,690 Bonds", price: "$460 MXN", featured: false },
-      { qty: "3,400 Bonds", price: "$920 MXN", featured: false },
-      { qty: "6,820 Bonds", price: "$1,800 MXN", featured: false }
-    ]
+    coin: "Bonds",
+    art: "./infinite-bg.jpg",
+    logo: "./infinite-logo.jpg",
+    desc: "Bonds para avanzar en cada operación.",
+    region: "",
+    regionShort: "",
+    featured: "675 Bonds",
+    packs: [
+      { qty: "60 Bonds", price: "$20" },
+      { qty: "335 Bonds", price: "$100" },
+      { qty: "675 Bonds", price: "$190" },
+      { qty: "1,690 Bonds", price: "$460" },
+      { qty: "3,400 Bonds", price: "$920" },
+      { qty: "6,820 Bonds", price: "$1,800" }
+    ],
+    guide: {
+      flow: ["Lobby", "Perfil", "User ID / ID de jugador"],
+      text: "Abre tu perfil desde el lobby y busca el User ID o ID de jugador.",
+      extra: "El nombre del campo puede variar según la versión del juego: revisa User ID o ID de jugador."
+    }
   },
-  bs: {
+  blood: {
     name: "Blood Strike",
-    art: "https://share.zapia.com/f4xfqmxxchfwdridpihpdc",
-    logo: "https://share.zapia.com/8fbxm6qeu0vlzm7a0rt2oz",
-    regionNote: "",
-    hasRegion: false,
-    guideSteps: ["Perfil desde el lobby", "Buscar UID / Player ID", "Copiar UID"],
-    guideNote: "Los pasos pueden cambiar tras actualizaciones del juego. Nunca compartas contraseñas ni códigos.",
-    packages: [
-      { qty: "105 oro", price: "$17 MXN", featured: false },
-      { qty: "320 oro", price: "$50 MXN", featured: false },
-      { qty: "540 oro", price: "$80 MXN", featured: true },
-      { qty: "1,100 oro", price: "$150 MXN", featured: false },
-      { qty: "2,260 oro", price: "$320 MXN", featured: false },
-      { qty: "5,800 oro", price: "$780 MXN", featured: false }
-    ]
+    coin: "oro",
+    art: "./blood-bg.jpg",
+    logo: "./blood-logo.jpg",
+    desc: "Oro para personalizar tu carga y seguir compitiendo.",
+    region: "",
+    regionShort: "",
+    featured: "540 oro",
+    packs: [
+      { qty: "105 oro", price: "$17" },
+      { qty: "320 oro", price: "$50" },
+      { qty: "540 oro", price: "$80" },
+      { qty: "1,100 oro", price: "$150" },
+      { qty: "2,260 oro", price: "$320" },
+      { qty: "5,800 oro", price: "$780" }
+    ],
+    guide: {
+      flow: ["Lobby", "Perfil", "UID / Player ID"],
+      text: "Desde el lobby, abre tu perfil y busca el UID o Player ID para copiarlo.",
+      extra: ""
+    }
   }
 };
 
-const gameSelect = document.getElementById("gameSelect");
-const gameContainer = document.getElementById("gameContainer");
-const orderModal = document.getElementById("orderModal");
-const orderSummary = document.getElementById("orderSummary");
-const waTransferBtn = document.getElementById("waTransferBtn");
-const waBinanceBtn = document.getElementById("waBinanceBtn");
-const closeModalBtn = document.getElementById("closeModalBtn");
-
-function waLink(text) {
-  return `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
+function waLink(message) {
+  return WA_URL + "?text=" + encodeURIComponent(message);
 }
 
-// Enlaces fijos de promociones y datos de pago
-document.getElementById("promoWaBtn").href = waLink(
-  "⋆｡°✩ ᯓ★ ¡Hola! ✧ Quisiera saber qué promociones están vigentes en Recargas Nexus. ¿Me compartes los detalles, fechas y condiciones? ⌁ Muchas gracias ✦"
-);
-document.getElementById("payTransferBtn").href = waLink(
-  "ᯓ★ ¡Hola, Recargas Nexus! ✦ Quisiera solicitar los datos vigentes para Transferencia (Spin by OXXO) y confirmar el monto exacto de mi recarga. ⟡ ¡Gracias!"
-);
-document.getElementById("payBinanceBtn").href = waLink(
-  "ᯓ★ ¡Hola, Recargas Nexus! ✧ Quisiera solicitar el QR o datos vigentes de Binance y confirmar el monto exacto en USDT y la red para mi recarga. ⌁ ¡Gracias!"
-);
-
-function buildOrderMessage(game, pkg, method) {
-  const regionLine = game.hasRegion ? "\n⌖ Región (LATAM / Brasil): " : "";
+function purchaseMessage(game, pack, method) {
+  const regionLine = game.regionShort ? "\n⌖ Región: " + game.regionShort : "";
   return (
-    `ᯓ★ ¡Hola, Recargas Nexus! ✦ Quiero realizar un pedido:\n` +
-    `⌘ Juego: ${game.name}\n` +
-    `✧ Paquete: ${pkg.qty}\n` +
-    `⟡ Precio: ${pkg.price}\n` +
-    `⌁ Método de pago: ${method}` +
-    `${regionLine}\n` +
-    `🆔 Mi ID de jugador: `
+    "⋆｡°✩ ᯓ★ ¡Hola Recargas Nexus! 🎮 ✧ Quiero comprar una recarga." +
+    "\n⌘ Juego: " + game.name +
+    "\n⟡ Paquete: " + pack.qty +
+    "\n⌁ Precio: " + pack.price + " MXN" +
+    "\n✦ Método de pago: " + method +
+    regionLine +
+    "\n✧ ID del jugador: [escribe aquí tu ID]" +
+    "\n⌖ Quedo al pendiente ✦"
   );
 }
 
-function renderGame() {
-  const key = gameSelect.value;
-  const g = GAMES[key];
+const panel = document.getElementById("gamePanel");
+const tabs = Array.from(document.querySelectorAll(".game-tab"));
 
-  // Reinicia animación leve al cambiar de juego
-  gameContainer.classList.remove("game-panel");
-  void gameContainer.offsetWidth;
-  gameContainer.classList.add("game-panel");
-
-  const flowHtml = g.guideSteps
-    .map(step => `<span>${step}</span>`)
-    .join(" <b>→</b> ");
-
-  const cardsHtml = g.packages.map((p, idx) => `
-    <article class="card package ${p.featured ? "featured" : ""}">
-      ${p.featured ? '<span class="badge">ᯓ★ PAQUETE DESTACADO</span>' : ""}
-      <div class="qty">${p.qty}</div>
-      <div class="price">${p.price}</div>
-      <button type="button" class="btn ${p.featured ? "primary" : ""}" data-key="${key}" data-idx="${idx}">Comprar</button>
-    </article>
-  `).join("");
-
-  gameContainer.innerHTML = `
-    <div class="game-hero" style="--art:url('${g.art}')">
-      <div class="game-brand">
-        <img src="${g.logo}" alt="Logo ${g.name}" loading="lazy">
-        <div class="game-title">${g.name}</div>
-      </div>
-    </div>
-
-    ${g.regionNote ? `<div class="region-alert">⌖ <strong>Importante:</strong> ${g.regionNote}</div>` : ""}
-
-    <div class="grid">${cardsHtml}</div>
-    <p class="featured-note">✦ Nota: “Paquete destacado” señala una opción popular del catálogo y no implica descuento.</p>
-
-    <details class="guide-box">
-      <summary>⌖ ¿Cómo encontrar mi ID en ${g.name}? (Toca para ver guía) <span>▾</span></summary>
-      <div class="guide-body">
-        <div class="flow">${flowHtml}</div>
-        <p class="note">${g.guideNote}</p>
-        <p style="margin:12px 0 4px;font-weight:750;color:#fff">Checklist rápido antes de pagar:</p>
-        <ul class="checklist">
-          <li>Juego correcto seleccionado (${g.name}).</li>
-          <li>Región o servidor correcto${g.hasRegion ? " (LATAM o Brasil)" : ""}.</li>
-          <li>Paquete y precio confirmados por WhatsApp.</li>
-          <li>ID revisado dígito por dígito antes de pagar.</li>
-        </ul>
-      </div>
-    </details>
-  `;
+function flowMarkup(flow) {
+  return flow
+    .map(function (step, index) {
+      return index === flow.length - 1 ? "<span>" + step + "</span>" : "<span>" + step + "</span><b>→</b>";
+    })
+    .join("");
 }
 
-gameContainer.addEventListener("click", e => {
-  const btn = e.target.closest("button[data-key]");
-  if (!btn) return;
-  const g = GAMES[btn.dataset.key];
-  const pkg = g.packages[Number(btn.dataset.idx)];
+function renderGame(key) {
+  const game = games[key];
 
-  orderSummary.innerHTML =
-    `<strong>⌘ Juego:</strong> ${g.name}<br>` +
-    `<strong>✧ Paquete:</strong> ${pkg.qty}<br>` +
-    `<strong>⟡ Precio:</strong> ${pkg.price}` +
-    (g.hasRegion ? `<br><strong>⌖ Región:</strong> LATAM o Brasil (indícala en el chat)` : "");
+  const cards = game.packs
+    .map(function (pack, index) {
+      const featured = pack.qty === game.featured;
+      return (
+        '<article class="package' + (featured ? " featured" : "") + '">' +
+        (featured ? '<span class="badge">✦ Paquete destacado</span>' : "") +
+        '<p class="amount">' + pack.qty + "</p>" +
+        '<p class="coin">Moneda del juego: ' + game.coin + "</p>" +
+        '<p class="price">' + pack.price + " <small>MXN</small></p>" +
+        '<button type="button" class="btn btn-buy" data-buy="' + index + '">Comprar</button>' +
+        "</article>"
+      );
+    })
+    .join("");
 
-  waTransferBtn.href = waLink(buildOrderMessage(g, pkg, "Transferencia (Spin by OXXO)"));
-  waBinanceBtn.href = waLink(buildOrderMessage(g, pkg, "Binance (USDT)"));
+  panel.innerHTML =
+    '<article class="game-panel">' +
+    '<div class="game-hero" style="--art:url(\'' + game.art + '\')">' +
+    '<div class="game-hero-content">' +
+    '<img class="game-logo" src="' + game.logo + '" alt="Logo de ' + game.name + '">' +
+    "<div>" +
+    '<p class="eyebrow">⌖ RECARGA</p>' +
+    "<h3>" + game.name + "</h3>" +
+    '<p class="game-desc">' + game.desc + "</p>" +
+    "</div>" +
+    "</div>" +
+    "</div>" +
+    '<div class="game-body">' +
+    (game.region ? '<p class="region-note">⌖ ' + game.region + "</p>" : "") +
+    '<div class="packages">' + cards + "</div>" +
+    '<p class="featured-note">✦ “Paquete destacado” es solo una sugerencia: no significa que tenga descuento.</p>' +
+    '<details class="id-guide">' +
+    "<summary>⌖ Cómo encontrar tu ID en " + game.name + "</summary>" +
+    '<div class="guide-body">' +
+    '<div class="flow">' + flowMarkup(game.guide.flow) + "</div>" +
+    "<p>" + game.guide.text + "</p>" +
+    (game.guide.extra ? "<p>" + game.guide.extra + "</p>" : "") +
+    '<p class="muted">Los pasos pueden variar según la versión del juego. Nunca compartas contraseñas ni códigos.</p>' +
+    "</div>" +
+    "</details>" +
+    '<div class="checklist">' +
+    "<h3>⌖ Revisa antes de pagar</h3>" +
+    "<ul>" +
+    "<li>Juego correcto.</li>" +
+    "<li>Región o servidor correcto, cuando aplique.</li>" +
+    "<li>Paquete y precio confirmados por WhatsApp.</li>" +
+    "<li>ID revisado antes de pagar.</li>" +
+    "</ul>" +
+    "</div>" +
+    "</div>" +
+    "</article>";
 
-  orderModal.classList.add("open");
-});
-
-function closeOrderModal() {
-  orderModal.classList.remove("open");
+  Array.prototype.forEach.call(panel.querySelectorAll("[data-buy]"), function (button) {
+    button.addEventListener("click", function () {
+      openPurchase(key, Number(button.dataset.buy));
+    });
+  });
 }
 
-closeModalBtn.addEventListener("click", closeOrderModal);
-orderModal.addEventListener("click", e => {
-  if (e.target === orderModal) closeOrderModal();
-});
-document.addEventListener("keydown", e => {
-  if (e.key === "Escape" && orderModal.classList.contains("open")) closeOrderModal();
+function selectGame(key, focusTab) {
+  tabs.forEach(function (tab) {
+    const active = tab.dataset.game === key;
+    tab.classList.toggle("is-active", active);
+    tab.setAttribute("aria-selected", String(active));
+    tab.tabIndex = active ? 0 : -1;
+  });
+  renderGame(key);
+  if (focusTab) {
+    const tab = tabs.find(function (item) { return item.dataset.game === key; });
+    if (tab) tab.focus();
+  }
+}
+
+tabs.forEach(function (tab, index) {
+  tab.addEventListener("click", function () { selectGame(tab.dataset.game); });
+  tab.addEventListener("keydown", function (event) {
+    if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+    event.preventDefault();
+    const direction = event.key === "ArrowRight" ? 1 : -1;
+    const next = (index + direction + tabs.length) % tabs.length;
+    selectGame(tabs[next].dataset.game, true);
+  });
 });
 
-gameSelect.addEventListener("change", renderGame);
-renderGame();
-</script>
+const modal = document.getElementById("compraModal");
+const modalLogo = document.getElementById("modalLogo");
+const modalGame = document.getElementById("modalGame");
+const modalPackage = document.getElementById("modalPackage");
+const modalPrice = document.getElementById("modalPrice");
+const modalRegionRow = document.getElementById("modalRegionRow");
+const modalRegion = document.getElementById("modalRegion");
+const modalTransfer = document.getElementById("modalTransfer");
+const modalBinance = document.getElementById("modalBinance");
+let lastFocused = null;
+
+function openPurchase(key, index) {
+  const game = games[key];
+  const pack = game.packs[index];
+
+  lastFocused = document.activeElement;
+  modalLogo.src = game.logo;
+  modalLogo.alt = "Logo de " + game.name;
+  modalGame.textContent = game.name;
+  modalPackage.textContent = pack.qty;
+  modalPrice.textContent = pack.price + " MXN";
+  modalRegionRow.hidden = !game.regionShort;
+  modalRegion.textContent = game.regionShort;
+  modalTransfer.href = waLink(purchaseMessage(game, pack, "Transferencia por Spin by OXXO"));
+  modalBinance.href = waLink(purchaseMessage(game, pack, "Binance en USDT"));
+
+  modal.hidden = false;
+  document.body.classList.add("modal-open");
+  modal.querySelector(".modal-close").focus();
+}
+
+function closePurchase() {
+  modal.hidden = true;
+  document.body.classList.remove("modal-open");
+  if (lastFocused && typeof lastFocused.focus === "function") lastFocused.focus();
+}
+
+Array.prototype.forEach.call(modal.querySelectorAll("[data-close]"), function (element) {
+  element.addEventListener("click", closePurchase);
+});
+document.addEventListener("keydown", function (event) {
+  if (event.key === "Escape" && !modal.hidden) closePurchase();
+});
+
+document.getElementById("headerWa").href = waLink(SUPPORT_MESSAGE);
+document.getElementById("supportWa").href = waLink(SUPPORT_MESSAGE);
+document.getElementById("promoWa").href = waLink(PROMO_MESSAGE);
+document.getElementById("payTransferWa").href = waLink(TRANSFER_MESSAGE);
+document.getElementById("payBinanceWa").href = waLink(BINANCE_MESSAGE);
+document.getElementById("year").textContent = new Date().getFullYear();
+
+selectGame("freefire");
+  </script>
 </body>
 </html>
+
