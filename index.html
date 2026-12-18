@@ -1,0 +1,1104 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#050711">
+  <meta name="description" content="Recargas Nexus: diamantes, bonos y oro para tus juegos favoritos con precios en pesos mexicanos. Atención 24 horas.">
+  <title>Recargas Nexus · Recargas gamer en MXN</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+:root {
+  --bg: #050711;
+  --line: rgba(47, 243, 224, 0.18);
+  --text: #eaf5ff;
+  --muted: #9fb0cc;
+  --turq: #2ff3e0;
+  --pink: #ff4fb8;
+  --purple: #9b6bff;
+  --radius: 18px;
+  --shadow: 0 14px 38px rgba(0, 0, 0, 0.42);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+body {
+  margin: 0;
+  color: var(--text);
+  font-family: "Rajdhani", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  letter-spacing: 0.015em;
+  font-size: 16px;
+  line-height: 1.5;
+  background:
+    radial-gradient(circle at 8% -8%, rgba(47, 243, 224, 0.13), transparent 42%),
+    radial-gradient(circle at 95% 4%, rgba(155, 107, 255, 0.16), transparent 44%),
+    linear-gradient(180deg, #050711 0%, #080e20 50%, #04060e 100%);
+}
+h1, h2, h3, .brand-name, .btn, .eyebrow, .pack-price, .pack-qty, .step-badge, .game-row-from, .pack-tag, .promo-badge, .stat-num {
+  font-family: "Orbitron", "Rajdhani", sans-serif;
+}
+h1, h2, h3 { margin: 0 0 0.4rem; line-height: 1.18; }
+p { margin: 0 0 0.65rem; }
+img { max-width: 100%; display: block; }
+[hidden] { display: none !important; }
+.container { width: min(100% - 1.5rem, 980px); margin-inline: auto; }
+.eyebrow { color: var(--turq); font-size: 0.72rem; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; }
+.muted { color: var(--muted); font-size: 0.88rem; }
+
+/* Header */
+.site-header {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(5, 7, 17, 0.9);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(12px);
+}
+.header-inner {
+  min-height: 62px;
+  display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+}
+.brand {
+  display: inline-flex; align-items: center; gap: 0.45rem;
+  text-decoration: none; font-weight: 900; font-size: 0.96rem; letter-spacing: 0.05em;
+}
+.brand-mark { color: var(--turq); font-size: 1.25rem; }
+.brand-name span { color: var(--pink); }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
+  min-height: 44px; padding: 0.65rem 1rem; border-radius: 12px;
+  border: 1px solid transparent; font-weight: 800; font-size: 0.84rem;
+  text-decoration: none; cursor: pointer; transition: transform 0.15s ease, border-color 0.15s ease;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn-sm { min-height: 36px; padding: 0.42rem 0.75rem; font-size: 0.76rem; }
+.btn-ghost { background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.16); color: var(--text); }
+.btn-outline { background: rgba(47,243,224,0.08); border-color: rgba(47,243,224,0.45); color: var(--turq); }
+.btn-wa { background: linear-gradient(135deg, #3ee07d, #17a05b); color: #03140b; width: 100%; }
+
+/* Top Hero */
+.top-hero { padding: 1.25rem 0 0.4rem; }
+.top-hero h1 { font-size: clamp(1.55rem, 6vw, 2.2rem); }
+
+/* Promo Banner */
+.promo-banner {
+  display: flex; align-items: center; gap: 0.65rem; flex-wrap: wrap;
+  padding: 0.7rem 0.95rem; margin-top: 0.7rem;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 79, 184, 0.45);
+  background: linear-gradient(135deg, rgba(255, 79, 184, 0.15), rgba(47, 243, 224, 0.1));
+}
+.promo-badge {
+  padding: 0.25rem 0.55rem; border-radius: 8px;
+  background: linear-gradient(135deg, var(--pink), var(--purple));
+  color: #fff; font-size: 0.72rem; font-weight: 900; letter-spacing: 0.06em;
+}
+.promo-text { font-size: 0.92rem; font-weight: 700; color: var(--text); }
+.night-banner {
+  display: flex; align-items: center; gap: 0.65rem; flex-wrap: wrap;
+  padding: 0.7rem 0.95rem; margin-top: 0.55rem;
+  border-radius: 14px;
+  border: 1px solid rgba(155, 107, 255, 0.45);
+  background: linear-gradient(135deg, rgba(24, 34, 72, 0.9), rgba(10, 16, 36, 0.95));
+}
+.night-badge {
+  padding: 0.25rem 0.55rem; border-radius: 8px;
+  background: rgba(155, 107, 255, 0.25); color: #d8c7ff;
+  border: 1px solid rgba(155, 107, 255, 0.45);
+  font-family: "Orbitron", sans-serif; font-size: 0.7rem; font-weight: 900;
+}
+.night-banner.is-active {
+  border-color: rgba(255, 183, 3, 0.65);
+  background: linear-gradient(135deg, rgba(92, 56, 16, 0.92), rgba(22, 16, 40, 0.96));
+}
+.night-banner.is-active .night-badge {
+  background: #ffb703; color: #161004; border-color: transparent;
+}
+
+
+.highlights-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.45rem;
+  margin-top: 0.65rem;
+}
+.highlight-tile {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.42rem 0.72rem;
+  border-radius: 12px;
+  border: 1px solid rgba(47, 243, 224, 0.26);
+  background: linear-gradient(155deg, rgba(16, 26, 54, 0.92), rgba(7, 12, 26, 0.98));
+  color: var(--text);
+  text-decoration: none;
+  box-shadow: var(--shadow);
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+.highlight-tile:hover {
+  transform: translateY(-1px);
+  border-color: var(--turq);
+}
+.highlight-title {
+  font-family: "Orbitron", sans-serif;
+  font-size: 0.66rem;
+  font-weight: 800;
+  color: var(--turq);
+  line-height: 1.15;
+  letter-spacing: 0.03em;
+}
+.highlight-sub {
+  margin-top: 0.08rem;
+  color: #cbd9ee;
+  font-size: 0.74rem;
+  font-weight: 600;
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Horizontal Game Rows */
+.games-stack {
+  display: grid; grid-template-columns: 1fr; gap: 0.75rem; margin-top: 0.55rem;
+}
+.game-row-card {
+  position: relative; display: flex; align-items: center; gap: 0.9rem;
+  width: 100%; padding: 0.85rem 1rem; border-radius: 20px;
+  border: 1px solid var(--accent-border, rgba(47,243,224,0.35));
+  background:
+    radial-gradient(circle at 82% 50%, var(--accent-glow, rgba(47,243,224,0.28)), transparent 62%),
+    linear-gradient(135deg, var(--accent-a, rgba(20,32,62,0.96)), rgba(7,11,24,0.98));
+  color: var(--text); text-align: left; cursor: pointer; box-shadow: var(--shadow); overflow: hidden;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+.game-row-card:hover { transform: translateY(-2px); box-shadow: 0 12px 28px var(--accent-glow, rgba(47,243,224,0.22)); }
+.game-row-thumb {
+  flex: 0 0 74px; width: 74px; height: 74px; border-radius: 15px; overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.22); background: rgba(4,8,18,0.85);
+}
+.game-row-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.game-row-info { flex: 1 1 auto; min-width: 0; }
+.game-row-title { font-family: "Orbitron", sans-serif; font-size: 1.04rem; font-weight: 800; line-height: 1.2; }
+.game-row-sub { color: #d8e5f7; font-size: 0.84rem; font-weight: 600; margin-top: 0.12rem; }
+.game-row-from { color: var(--accent, var(--turq)); font-size: 0.92rem; font-weight: 800; margin-top: 0.18rem; }
+.game-row-arrow {
+  flex: 0 0 38px; width: 38px; height: 38px; border-radius: 999px; display: grid; place-items: center;
+  background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14);
+  color: var(--accent, var(--turq)); font-size: 1.3rem; font-weight: 900;
+}
+.game-row-card[data-game="freefire"] { --accent: #ff9f43; --accent-border: rgba(255,159,67,0.52); --accent-glow: rgba(255,130,35,0.34); --accent-a: rgba(72,36,16,0.96); }
+.game-row-card[data-game="arena"]    { --accent: #8ad64e; --accent-border: rgba(138,214,78,0.5); --accent-glow: rgba(112,185,52,0.32); --accent-a: rgba(42,58,20,0.96); }
+.game-row-card[data-game="infinite"] { --accent: #55d6ff; --accent-border: rgba(85,214,255,0.52); --accent-glow: rgba(47,185,243,0.32); --accent-a: rgba(18,48,72,0.96); }
+.game-row-card[data-game="blood"]    { --accent: #ff5c77; --accent-border: rgba(255,92,119,0.52); --accent-glow: rgba(235,58,92,0.34); --accent-a: rgba(72,20,34,0.96); }
+.game-row-card[data-game="pubg"]     { --accent: #f5c542; --accent-border: rgba(245,197,66,0.55); --accent-glow: rgba(230,175,30,0.34); --accent-a: rgba(68,52,14,0.96); }
+.game-row-card[data-game="marvel"]   { --accent: #ff595e; --accent-border: rgba(255,89,94,0.55); --accent-glow: rgba(220,53,69,0.35); --accent-a: rgba(74,18,26,0.96); }
+
+/* Stats & Reviews */
+.stats-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.7rem; margin-top: 0.55rem; }
+.stat-card {
+  padding: 1rem 0.85rem; border-radius: 16px; border: 1px solid var(--line);
+  background: linear-gradient(160deg, rgba(16, 26, 54, 0.92), rgba(7, 12, 26, 0.96));
+  text-align: center; box-shadow: var(--shadow);
+}
+.stat-num { font-size: 1.42rem; font-weight: 900; color: var(--turq); line-height: 1.15; }
+.stat-label { color: var(--muted); font-size: 0.85rem; font-weight: 700; margin-top: 0.25rem; }
+
+.reviews-card {
+  position: relative; margin-top: 0.85rem; padding: 1.15rem 1.05rem; border-radius: 18px;
+  border: 1px solid var(--line); background: linear-gradient(160deg, rgba(15, 24, 50, 0.94), rgba(7, 12, 25, 0.98));
+  box-shadow: var(--shadow);
+}
+.stars-row { color: #ffb703; font-size: 1.05rem; letter-spacing: 0.12em; margin-bottom: 0.5rem; }
+.review-quote { font-size: 1rem; font-weight: 600; color: var(--text); margin-bottom: 0.8rem; }
+.review-footer { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; flex-wrap: wrap; }
+.review-author { display: flex; align-items: center; gap: 0.6rem; }
+.review-avatar {
+  width: 34px; height: 34px; border-radius: 999px; display: grid; place-items: center;
+  background: linear-gradient(135deg, var(--turq), var(--purple)); color: #05101d; font-weight: 900;
+}
+.review-nav { display: flex; align-items: center; gap: 0.45rem; }
+.review-form {
+  margin-top: 0.85rem; padding: 1rem; border-radius: 16px;
+  border: 1px solid var(--line); background: rgba(9, 15, 34, 0.9);
+}
+.review-form-row { display: grid; grid-template-columns: 1fr auto; gap: 0.55rem; margin-bottom: 0.6rem; }
+.star-select {
+  min-height: 42px; padding: 0.45rem 0.65rem; border-radius: 12px;
+  border: 1px solid rgba(47,243,224,0.35); background: rgba(4,8,18,0.9); color: #ffb703; font-weight: 800; cursor: pointer;
+}
+
+/* FAQ Accordion */
+.faq-list { display: grid; gap: 0.55rem; margin-top: 0.55rem; }
+.faq-item {
+  border-radius: 15px; border: 1px solid var(--line);
+  background: linear-gradient(160deg, rgba(14, 23, 48, 0.94), rgba(7, 12, 25, 0.98));
+  overflow: hidden; box-shadow: var(--shadow);
+}
+.faq-trigger {
+  width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+  padding: 0.95rem 1rem; border: 0; background: transparent; color: var(--text);
+  font-family: "Rajdhani", sans-serif; font-size: 1rem; font-weight: 700; text-align: left; cursor: pointer;
+}
+.faq-plus { color: var(--turq); font-family: "Orbitron", sans-serif; font-size: 1.15rem; line-height: 1; transition: transform 0.18s ease; }
+.faq-item.is-open .faq-plus { transform: rotate(45deg); color: var(--pink); }
+.faq-panel { padding: 0 1rem 0.95rem; color: var(--muted); font-size: 0.92rem; }
+
+/* Fine Print Terms */
+.terms-fineprint {
+  margin-top: 1.15rem;
+  padding: 0.85rem 0.95rem;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(5, 8, 18, 0.75);
+  color: #7d90ad;
+  font-size: 0.72rem;
+  line-height: 1.45;
+}
+.terms-fineprint p { margin: 0 0 0.4rem; }
+.terms-fineprint p:last-child { margin: 0; }
+
+/* Detail view */
+.detail-bar { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; padding: 1rem 0 0.65rem; flex-wrap: wrap; }
+.game-banner {
+  display: flex; align-items: center; gap: 0.85rem; padding: 0.9rem 1rem; border-radius: var(--radius);
+  border: 1px solid var(--line); background: linear-gradient(135deg, rgba(19,30,60,0.94), rgba(7,12,26,0.98));
+  margin-bottom: 0.9rem; box-shadow: var(--shadow);
+}
+.game-banner img {
+  flex: 0 0 64px; width: 64px; height: 64px; border-radius: 14px; object-fit: cover;
+  border: 1px solid rgba(255,255,255,0.2); background: rgba(4,8,18,0.85);
+}
+.step-card {
+  border: 1px solid var(--line); border-radius: var(--radius);
+  background: linear-gradient(160deg, rgba(17,26,52,0.94), rgba(8,13,28,0.97));
+  padding: 1rem; margin-bottom: 0.9rem; box-shadow: var(--shadow);
+}
+.step-head { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.75rem; }
+.step-badge {
+  width: 28px; height: 28px; border-radius: 999px; display: grid; place-items: center;
+  background: linear-gradient(135deg, var(--turq), var(--purple)); color: #05101d; font-size: 0.8rem; font-weight: 900;
+}
+.region-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem; }
+.region-chip {
+  padding: 0.45rem 0.85rem; border-radius: 10px; border: 1px solid var(--line);
+  background: rgba(255,255,255,0.04); color: var(--text); font-weight: 700; font-size: 0.85rem; cursor: pointer;
+}
+.region-chip.is-active { border-color: var(--turq); background: rgba(47,243,224,0.14); color: var(--turq); }
+.packs-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.65rem; }
+@media (min-width: 720px) { .packs-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.pack-card {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 0.25rem; padding: 1.05rem 0.7rem 0.85rem; border-radius: 16px;
+  border: 1px solid rgba(155,107,255,0.3); background: rgba(9,15,34,0.92); color: var(--text); cursor: pointer; text-align: center;
+}
+.pack-card.is-selected {
+  border-color: var(--turq); background: linear-gradient(160deg, rgba(16,48,62,0.96), rgba(29,16,52,0.96));
+  box-shadow: 0 0 0 1px rgba(255,79,184,0.35), 0 0 22px rgba(47,243,224,0.18);
+}
+.pack-card.is-featured { border-color: rgba(255, 79, 184, 0.72); }
+.pack-tag {
+  position: absolute; top: -9px; left: 50%; transform: translateX(-50%);
+  padding: 0.16rem 0.5rem; border-radius: 999px; background: linear-gradient(135deg, var(--pink), var(--purple));
+  color: #fff; font-size: 0.6rem; font-weight: 900; letter-spacing: 0.05em; white-space: nowrap;
+}
+.pack-qty { font-size: 0.96rem; font-weight: 900; }
+.pack-price { font-size: 1.22rem; font-weight: 900; color: var(--turq); }
+.pack-price small { font-size: 0.7rem; color: var(--muted); }
+.first-buy-row {
+  display: flex; align-items: center; gap: 0.5rem; margin-top: 0.75rem; padding: 0.65rem 0.8rem;
+  border-radius: 12px; border: 1px solid rgba(47,243,224,0.28); background: rgba(4,8,18,0.65); cursor: pointer; font-size: 0.9rem; font-weight: 700;
+}
+.first-buy-row input { width: 18px; height: 18px; accent-color: var(--pink); cursor: pointer; }
+.id-input {
+  width: 100%; min-height: 44px; padding: 0.62rem 0.85rem; border-radius: 12px;
+  border: 1px solid rgba(47,243,224,0.35); background: rgba(4,8,18,0.85); color: var(--text); font-size: 0.96rem; font-weight: 700;
+}
+.pay-methods { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; margin-bottom: 0.85rem; }
+.pay-option {
+  padding: 0.75rem; border-radius: 14px; border: 1px solid var(--line);
+  background: rgba(8,14,31,0.82); color: var(--text); font-weight: 800; cursor: pointer; text-align: left;
+}
+.pay-option.is-active { border-color: var(--turq); background: rgba(47,243,224,0.12); }
+.pay-box {
+  padding: 0.75rem; border-radius: 12px; border: 1px dashed rgba(47,243,224,0.35);
+  background: rgba(4,8,18,0.7); margin-bottom: 0.85rem; font-size: 0.88rem;
+}
+.copy-row { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-top: 0.35rem; }
+.summary-actions { display: grid; gap: 0.55rem; }
+
+
+/* Tap / press animations on cards & tiles (suaves y un poco más lentas) */
+.game-row-card:active,
+.pack-card:active,
+.pay-option:active,
+.region-chip:active,
+.faq-trigger:active {
+  transform: scale(0.96) !important;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes cardPop {
+  0% { transform: scale(0.95); }
+  55% { transform: scale(1.025); }
+  100% { transform: scale(1); }
+}
+.is-tapped {
+  animation: cardPop 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes viewFadeIn {
+  from { opacity: 0; transform: translateY(10px) scale(0.99); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.view-enter {
+  animation: viewFadeIn 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes reviewFadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.review-animate {
+  animation: reviewFadeIn 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Home sections */
+.section { padding: 1.4rem 0 0; }
+.card { border: 1px solid var(--line); border-radius: var(--radius); background: rgba(11,18,38,0.88); padding: 1rem; }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+.steps li { display: flex; gap: 0.75rem; align-items: flex-start; padding: 0.8rem; border: 1px solid var(--line); border-radius: 14px; background: rgba(11,18,38,0.82); }
+.site-footer { margin-top: 2.5rem; padding: 1.5rem 0 2rem; border-top: 1px solid var(--line); background: rgba(3,5,12,0.85); }
+  
+/* Liquid Glass v2 — más visible y ligero (sin blur pesado en listas largas) */
+.site-header {
+  background: linear-gradient(180deg, rgba(16, 28, 58, 0.78), rgba(7, 12, 28, 0.72)) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.24) !important;
+  backdrop-filter: blur(10px) saturate(135%) !important;
+  -webkit-backdrop-filter: blur(10px) saturate(135%) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 8px 22px rgba(0, 0, 0, 0.32) !important;
+}
+
+/* Reflejo superior visible con gradientes GPU (sin recalcular blur en cada tarjeta) */
+.promo-banner,
+.highlight-tile,
+.stat-card,
+.reviews-card,
+.review-form,
+.faq-item,
+.game-banner,
+.step-card,
+.steps li,
+.card {
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.highlight-tile {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.02) 52%, transparent 100%),
+    linear-gradient(145deg, rgba(47, 243, 224, 0.14), rgba(155, 107, 255, 0.12) 55%, rgba(8, 13, 28, 0.86)) !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.36), inset 0 -1px 0 rgba(47, 243, 224, 0.22), 0 8px 20px rgba(0, 0, 0, 0.32) !important;
+}
+
+.promo-banner {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.02) 55%, transparent 100%),
+    linear-gradient(135deg, rgba(255, 79, 184, 0.22), rgba(47, 243, 224, 0.16)) !important;
+  border-color: rgba(255, 255, 255, 0.26) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32), 0 10px 24px rgba(0, 0, 0, 0.32) !important;
+}
+
+.game-row-card {
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.38),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.1),
+    0 12px 26px rgba(0, 0, 0, 0.36) !important;
+}
+.game-row-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 56%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.04) 65%, transparent 100%);
+  pointer-events: none;
+}
+.game-row-arrow {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0.08)) !important;
+  border-color: rgba(255, 255, 255, 0.34) !important;
+  backdrop-filter: none !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.stat-card,
+.reviews-card,
+.review-form,
+.faq-item,
+.game-banner,
+.step-card,
+.steps li,
+.card {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.02) 48%, transparent 100%),
+    linear-gradient(160deg, rgba(20, 34, 68, 0.78), rgba(8, 13, 28, 0.9)) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 10px 24px rgba(0, 0, 0, 0.34) !important;
+}
+
+.pack-card {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.02) 55%, transparent 100%),
+    rgba(12, 20, 44, 0.82) !important;
+  border: 1px solid rgba(255, 255, 255, 0.24) !important;
+  backdrop-filter: none !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 8px 18px rgba(0, 0, 0, 0.28);
+}
+
+.id-input,
+.star-select,
+.pay-box,
+.terms-fineprint {
+  background: rgba(8, 14, 30, 0.72) !important;
+  border-color: rgba(255, 255, 255, 0.22) !important;
+  backdrop-filter: none !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+.btn-ghost {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.07)) !important;
+  border-color: rgba(255, 255, 255, 0.28) !important;
+  backdrop-filter: none !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32);
+}
+
+/* En WebViews/celulares de gama media o si el usuario prefiere menos efectos */
+@media (prefers-reduced-motion: reduce) {
+  .site-header { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+}
+
+
+/* Colores gamer detrás de los cuadritos de navegación (sin backdrop-filter pesado) */
+.highlights-grid .highlight-tile {
+  position: relative;
+  overflow: hidden;
+  z-index: 0;
+}
+.highlights-grid .highlight-tile::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.92;
+}
+.highlights-grid .highlight-tile:nth-child(1)::after {
+  background:
+    radial-gradient(circle at 88% 20%, rgba(255, 183, 3, 0.36), transparent 60%),
+    linear-gradient(135deg, rgba(255, 79, 184, 0.24), rgba(155, 107, 255, 0.16) 55%, rgba(8, 12, 26, 0.88));
+}
+.highlights-grid .highlight-tile:nth-child(1) {
+  border-color: rgba(255, 183, 3, 0.45) !important;
+}
+.highlights-grid .highlight-tile:nth-child(2)::after {
+  background:
+    radial-gradient(circle at 88% 20%, rgba(47, 243, 224, 0.36), transparent 60%),
+    linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(14, 165, 233, 0.16) 55%, rgba(8, 12, 26, 0.88));
+}
+.highlights-grid .highlight-tile:nth-child(2) {
+  border-color: rgba(47, 243, 224, 0.45) !important;
+}
+.highlights-grid .highlight-tile:nth-child(3)::after {
+  background:
+    radial-gradient(circle at 88% 20%, rgba(155, 107, 255, 0.4), transparent 60%),
+    linear-gradient(135deg, rgba(99, 102, 241, 0.24), rgba(47, 243, 224, 0.12) 55%, rgba(8, 12, 26, 0.88));
+}
+.highlights-grid .highlight-tile:nth-child(3) {
+  border-color: rgba(155, 107, 255, 0.48) !important;
+}
+.highlights-grid .highlight-tile:nth-child(4)::after {
+  background:
+    radial-gradient(circle at 88% 20%, rgba(255, 92, 119, 0.36), transparent 60%),
+    linear-gradient(135deg, rgba(255, 159, 67, 0.22), rgba(255, 79, 184, 0.14) 55%, rgba(8, 12, 26, 0.88));
+}
+.highlights-grid .highlight-tile:nth-child(4) {
+  border-color: rgba(255, 92, 119, 0.45) !important;
+}
+
+/* Liquid Glass + colores gamer al elegir paquete (.pack-card) */
+.pack-card {
+  position: relative;
+  overflow: hidden;
+  z-index: 0;
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.pack-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 52%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0));
+  pointer-events: none;
+  z-index: 1;
+}
+.pack-card > * {
+  position: relative;
+  z-index: 2;
+}
+.pack-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(47, 243, 224, 0.55) !important;
+}
+.pack-card.is-selected {
+  border-color: var(--turq) !important;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(47, 243, 224, 0.36), transparent 68%),
+    linear-gradient(150deg, rgba(255, 79, 184, 0.28), rgba(155, 107, 255, 0.24) 52%, rgba(9, 16, 36, 0.92)) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    inset 0 -1px 0 rgba(47, 243, 224, 0.45),
+    0 0 0 1px rgba(47, 243, 224, 0.45),
+    0 12px 28px rgba(155, 107, 255, 0.34) !important;
+}
+.pack-card.is-selected .pack-price {
+  color: #ffffff;
+  text-shadow: 0 0 14px rgba(47, 243, 224, 0.75);
+}
+
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner container">
+      <a class="brand" href="#inicio" id="brandHome">
+        <span class="brand-mark" aria-hidden="true">ᯓ★</span>
+        <span class="brand-name">RECARGAS <span>NEXUS</span></span>
+      </a>
+      <a class="btn btn-ghost btn-sm" href="https://wa.me/529322039797" target="_blank" rel="noopener">WhatsApp 24h</a>
+    </div>
+  </header>
+
+  <main id="inicio" class="container">
+    <div id="homeView">
+      <section class="top-hero">
+        <p class="eyebrow">✦ TIENDA GAMER · MÉXICO ✦</p>
+        <h1>Elige tu juego y recarga al instante</h1>
+        <p class="muted">Precios en MXN · Transferencia Spin by OXXO y Binance USDT · Entrega estimada 1–3 min.</p>
+        <div class="promo-banner">
+          <span class="promo-badge">10% OFF</span>
+          <span class="promo-text">Promoción de primera compra exclusiva para Free Fire · Aplícala en tu pedido.</span>
+        </div>
+        <nav class="highlights-grid" aria-label="Atajos de secciones">
+          <a class="highlight-tile" href="#opiniones">
+            <div class="highlight-title">✦ LO QUE DICEN NUESTROS CLIENTES</div>
+            <div class="highlight-sub">Reseñas verificadas</div>
+          </a>
+          <a class="highlight-tile" href="#como-comprar">
+            <div class="highlight-title">CÓMO FUNCIONA</div>
+            <div class="highlight-sub">Pasos de recarga</div>
+          </a>
+          <a class="highlight-tile" href="#faq">
+            <div class="highlight-title">PREGUNTAS FRECUENTES</div>
+            <div class="highlight-sub">Dudas y pagos</div>
+          </a>
+          <a class="highlight-tile" href="#terminos">
+            <div class="highlight-title">Términos y condiciones</div>
+            <div class="highlight-sub">Reglas y garantías</div>
+          </a>
+        </nav>
+
+      </section>
+
+      <section class="section" id="juegos">
+        <div class="games-stack">
+          <button type="button" class="game-row-card" data-game="freefire">
+            <div class="game-row-thumb"><img src="./ff-logo.jpg" onerror="this.style.display='none'" alt="Free Fire"></div>
+            <div class="game-row-info">
+              <div class="game-row-title">Free Fire</div>
+              <div class="game-row-sub">LATAM · BRASIL</div>
+              <div class="game-row-from">desde $18 MXN</div>
+            </div>
+            <span class="game-row-arrow">›</span>
+          </button>
+          <button type="button" class="game-row-card" data-game="arena">
+            <div class="game-row-thumb"><img src="./arena-logo.jpg" onerror="this.style.display='none'" alt="Arena Breakout"></div>
+            <div class="game-row-info">
+              <div class="game-row-title">Arena Breakout</div>
+              <div class="game-row-sub">Bonos con tu ID</div>
+              <div class="game-row-from">desde $19 MXN</div>
+            </div>
+            <span class="game-row-arrow">›</span>
+          </button>
+          <button type="button" class="game-row-card" data-game="infinite">
+            <div class="game-row-thumb"><img src="./infinite-logo.jpg" onerror="this.style.display='none'" alt="Arena Breakout Infinite"></div>
+            <div class="game-row-info">
+              <div class="game-row-title">Arena Breakout Infinite</div>
+              <div class="game-row-sub">Bonds con tu ID</div>
+              <div class="game-row-from">desde $18 MXN</div>
+            </div>
+            <span class="game-row-arrow">›</span>
+          </button>
+          <button type="button" class="game-row-card" data-game="blood">
+            <div class="game-row-thumb"><img src="./blood-logo.jpg" onerror="this.style.display='none'" alt="Blood Strike"></div>
+            <div class="game-row-info">
+              <div class="game-row-title">Blood Strike</div>
+              <div class="game-row-sub">Oro con tu ID</div>
+              <div class="game-row-from">desde $17 MXN</div>
+            </div>
+            <span class="game-row-arrow">›</span>
+          </button>
+          <button type="button" class="game-row-card" data-game="pubg">
+            <div class="game-row-thumb"><img src="./pubg-logo.jpg" onerror="this.style.display='none'" alt="PUBG Mobile"></div>
+            <div class="game-row-info">
+              <div class="game-row-title">PUBG Mobile</div>
+              <div class="game-row-sub">UC con tu ID</div>
+              <div class="game-row-from">desde $20.99 MXN</div>
+            </div>
+            <span class="game-row-arrow">›</span>
+          </button>
+          <button type="button" class="game-row-card" data-game="marvel">
+            <div class="game-row-thumb"><img src="./marvel-logo.jpg" onerror="this.style.display='none'" alt="Marvel Rivals"></div>
+            <div class="game-row-info">
+              <div class="game-row-title">Marvel Rivals</div>
+              <div class="game-row-sub">Lattice con tu ID</div>
+              <div class="game-row-from">desde $18.99 MXN</div>
+            </div>
+            <span class="game-row-arrow">›</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="section" id="estadisticas">
+        <div class="stats-grid">
+          <div class="stat-card"><div class="stat-num">1.450+</div><div class="stat-label">recargas entregadas</div></div>
+          <div class="stat-card"><div class="stat-num">1–3 min</div><div class="stat-label">entrega media</div></div>
+          <div class="stat-card"><div class="stat-num">2</div><div class="stat-label">métodos de pago</div></div>
+          <div class="stat-card"><div class="stat-num" id="avgRatingStat">5.0/5</div><div class="stat-label">calificación</div></div>
+        </div>
+      </section>
+
+      <section class="section" id="opiniones">
+        <p class="eyebrow">✦ LO QUE DICEN NUESTROS CLIENTES</p>
+        <div class="reviews-card">
+          <div class="stars-row" id="reviewStars">★★★★★</div>
+          <p class="review-quote" id="reviewQuote"></p>
+          <div class="review-footer">
+            <div class="review-author">
+              <span class="review-avatar" id="reviewAvatar">M</span>
+              <div>
+                <div id="reviewAuthor" style="font-weight:800"></div>
+                <div class="muted" style="font-size:0.78rem">✓ Compra verificada</div>
+              </div>
+            </div>
+            <div class="review-nav">
+              <button type="button" class="btn btn-ghost btn-sm" id="prevReviewBtn">‹</button>
+              <span class="muted" id="reviewCounter" style="font-size:0.78rem"></span>
+              <button type="button" class="btn btn-ghost btn-sm" id="nextReviewBtn">›</button>
+            </div>
+          </div>
+        </div>
+        <form class="review-form" id="reviewForm">
+          <p style="font-weight:800;margin-bottom:0.5rem">Deja tu opinión con estrellas</p>
+          <div class="review-form-row">
+            <input type="text" class="id-input" id="reviewNameInput" placeholder="Tu nombre o apodo" maxlength="40" required>
+            <select class="star-select" id="reviewStarsInput" aria-label="Calificación en estrellas">
+              <option value="5">★★★★★ (5)</option>
+              <option value="4">★★★★☆ (4)</option>
+              <option value="3">★★★☆☆ (3)</option>
+              <option value="2">★★☆☆☆ (2)</option>
+              <option value="1">★☆☆☆☆ (1)</option>
+            </select>
+          </div>
+          <input type="text" class="id-input" id="reviewCommentInput" placeholder="Escribe tu experiencia con tu recarga..." maxlength="180" required style="margin-bottom:0.6rem">
+          <button type="submit" class="btn btn-outline btn-sm">Publicar opinión</button>
+        </form>
+      </section>
+
+      <section class="section" id="como-comprar">
+        <p class="eyebrow">✦ CÓMO FUNCIONA</p>
+        <ol class="steps">
+          <li><span class="step-badge">1</span><div><strong>Toca tu juego</strong><p class="muted">Abre la pantalla de recarga del juego que elegiste.</p></div></li>
+          <li><span class="step-badge">2</span><div><strong>Elige región y paquete</strong><p class="muted">Selecciona el paquete y escribe tu ID de jugador.</p></div></li>
+          <li><span class="step-badge">3</span><div><strong>Confirma por WhatsApp</strong><p class="muted">Envía el pedido listo con tu pago por Spin by OXXO o Binance.</p></div></li>
+        </ol>
+      </section>
+
+      <section class="section" id="faq">
+        <p class="eyebrow">✦ PREGUNTAS FRECUENTES</p>
+        <div class="faq-list">
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>¿Ocupan la clave de mi cuenta?</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-panel" hidden>Para nada. Jamás te pediremos contraseñas ni códigos de acceso; solo ocupamos tu ID de jugador y la región para ubicar el perfil antes de mandar el saldo.</div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>¿En cuánto tiempo se refleja el saldo?</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-panel" hidden>Por lo regular tarda entre 1 y 3 minutos después de validar el comprobante en WhatsApp. Los paquetes promo o en horas pico pueden demorar un poco más.</div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>¿A qué se refiere una promo de cupo limitado?</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-panel" hidden>La promo del 10% de primera compra aplica exclusivamente en Free Fire y está sujeta a disponibilidad o validación en tu ID.</div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>¿Qué formas de pago manejan?</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-panel" hidden>Aceptamos transferencia SPEI/CLABE vía Spin by OXXO y USDT en Binance. Elige el método, copia los datos y manda tu captura al chat.</div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>¿Me puedo llevar más de un paquete a la vez?</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-panel" hidden>Sí, puedes armar varios paquetes o recargas para distintas cuentas en el mismo chat, solo anota bien cada ID.</div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>¿Cómo me entregan pines o códigos si aplica?</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-panel" hidden>Las recargas directas caen al ID sin canje; si tu pedido incluye algún código o dinámica especial, te lo pasamos directo por WhatsApp.</div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>¿Aplican devoluciones?</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-panel" hidden>Una vez acreditado el pedido no hay reembolso. Si hubo falla nuestra en el envío, revisamos el folio contigo y lo resolvemos.</div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>¿Puede transferir alguien más por mi pedido?</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-panel" hidden>Claro. Solo avisa en WhatsApp a nombre de quién sale la transferencia y qué ID de jugador debe recibir la recarga.</div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>¿Por qué el titular de la cuenta no dice Recargas Nexus?</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-panel" hidden>Porque la recepción de Spin by OXXO se maneja desde la cuenta operativa registrada a nombre de Yesica Gomez.</div>
+          </div>
+        </div>
+
+        <div class="terms-fineprint" id="terminos">
+          <p><strong>Términos y condiciones:</strong> RECARGAS NEXUS es una tienda independiente de recargas y no está afiliada, patrocinada ni respaldada por Garena, MoreFun Studios, Level Infinite, Krafton, Tencent ni los editores de los juegos mostrados. Los precios se expresan en MXN y pueden variar por tipo de cambio o disponibilidad.</p>
+          <p>Es responsabilidad del comprador verificar su ID / UID y región antes de confirmar; no proceden reembolsos por datos incorrectos una vez aplicada la recarga. Nunca compartas contraseñas, códigos de verificación ni accesos a tu cuenta.</p>
+        </div>
+      </section>
+    </div>
+
+    <div id="detailView" hidden>
+      <div class="detail-bar">
+        <button type="button" class="btn btn-ghost btn-sm" id="backBtn">← Volver a juegos</button>
+      </div>
+      <div class="game-banner" id="gameBanner">
+        <img id="bannerLogo" src="./ff-logo.jpg" onerror="this.style.display='none'" alt="">
+        <div>
+          <h2 id="detailGameTitle" style="margin:0">Free Fire</h2>
+          <p class="muted" id="detailGameDesc" style="margin:0"></p>
+        </div>
+      </div>
+      <section class="step-card">
+        <div class="step-head">
+          <span class="step-badge">1</span>
+          <div>
+            <h2 style="margin:0">Datos del jugador</h2>
+            <p class="muted" id="guideText" style="margin:0"></p>
+          </div>
+        </div>
+        <input type="text" class="id-input" id="playerIdInput" placeholder="Escribe tu ID / UID de jugador" autocomplete="off">
+      </section>
+      <section class="step-card">
+        <div class="step-head">
+          <span class="step-badge">2</span>
+          <div>
+            <h2 style="margin:0">Elige región y paquete</h2>
+            <p class="muted" style="margin:0">Precios en pesos mexicanos (MXN) · Paquete destacado marcado.</p>
+          </div>
+        </div>
+        <div class="region-row" id="regionChips"></div>
+        <div class="packs-grid" id="packsGrid"></div>
+        <label class="first-buy-row">
+          <input type="checkbox" id="firstBuyCheck">
+          <span id="firstBuyLabel">Aplicar promoción 10% primera compra (solo Free Fire)</span>
+        </label>
+      </section>
+      <section class="step-card">
+        <div class="step-head">
+          <span class="step-badge">3</span>
+          <div>
+            <h2 style="margin:0">Pago y confirmación</h2>
+            <p class="muted" id="orderSummaryText" style="margin:0"></p>
+          </div>
+        </div>
+        <div class="pay-methods">
+          <button type="button" class="pay-option is-active" data-pay="Spin by OXXO">Transferencia · Spin by OXXO</button>
+          <button type="button" class="pay-option" data-pay="Binance USDT">Binance · USDT</button>
+        </div>
+        <div class="pay-box" id="payDetailsBox"></div>
+        <div class="summary-actions">
+          <a class="btn btn-wa" id="sendWaBtn" href="https://wa.me/529322039797" target="_blank" rel="noopener">Confirmar pedido por WhatsApp</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p><strong>RECARGAS NEXUS</strong> · Precios en MXN · <span id="year">2026</span></p>
+    </div>
+  </footer>
+
+  <script>
+const WA_URL = "https://wa.me/529322039797";
+const games = {
+  freefire: {
+    name: "Free Fire", sub: "LATAM · BRASIL", from: "$18 MXN", coin: "diamantes",
+    art: "./ff-bg.jpg", logo: "./ff-logo.jpg", desc: "Diamantes para tu inventario y tus skins favoritas.",
+    regionShort: "LATAM o Brasil", featuredIndex: 4,
+    packs: [
+      { qty: "110 diamantes", price: "$18", comparePrice: "$22.00" },
+      { qty: "341 diamantes", price: "$53", comparePrice: "$69.00" },
+      { qty: "572 diamantes", price: "$88", comparePrice: "$99.00" },
+      { qty: "1,166 diamantes", price: "$168", comparePrice: "$229.00" },
+      { qty: "2,398 diamantes", price: "$333", comparePrice: "$439.00" },
+      { qty: "6,160 diamantes", price: "$768", comparePrice: "$1,054.00" }
+    ],
+    guide: { text: "Desde el lobby, toca tu foto de perfil arriba a la izquierda y copia tu ID." }
+  },
+  arena: {
+    name: "Arena Breakout", sub: "Bonos con tu ID", from: "$19 MXN", coin: "Bonds",
+    art: "./arena-bg.jpg", logo: "./arena-logo.jpg", desc: "Bonds para entrar al campo con todo.",
+    regionShort: "", featuredIndex: 3,
+    packs: [
+      { qty: "66 Bonds", price: "$19" }, { qty: "335 Bonds", price: "$94" },
+      { qty: "675 Bonds", price: "$188" }, { qty: "1,690 Bonds", price: "$470" },
+      { qty: "3,400 Bonds", price: "$942" }, { qty: "6,820 Bonds", price: "$1,881" }
+    ],
+    guide: { text: "Entra al lobby, abre tu avatar o perfil y copia tu User ID." }
+  },
+  infinite: {
+    name: "Arena Breakout Infinite", sub: "Bonds con tu ID", from: "$18 MXN", coin: "Bonds",
+    art: "./infinite-bg.jpg", logo: "./infinite-logo.jpg", desc: "Bonds para avanzar en cada operación.",
+    regionShort: "", featuredIndex: 3,
+    packs: [
+      { qty: "66 Bonds", price: "$18" }, { qty: "335 Bonds", price: "$90" },
+      { qty: "675 Bonds", price: "$181" }, { qty: "1,690 Bonds", price: "$452" },
+      { qty: "3,400 Bonds", price: "$906" }, { qty: "6,820 Bonds", price: "$1,809" }
+    ],
+    guide: { text: "Abre tu perfil desde el lobby y revisa tu User ID o ID de jugador." }
+  },
+  blood: {
+    name: "Blood Strike", sub: "Oro con tu ID", from: "$17 MXN", coin: "oro",
+    art: "./blood-bg.jpg", logo: "./blood-logo.jpg", desc: "Oro para personalizar tu carga y seguir compitiendo.",
+    regionShort: "", featuredIndex: 3,
+    packs: [
+      { qty: "105 oro", price: "$17" }, { qty: "320 oro", price: "$50" },
+      { qty: "540 oro", price: "$84" }, { qty: "1,100 oro", price: "$168" },
+      { qty: "2,260 oro", price: "$336" }, { qty: "5,800 oro", price: "$841" }
+    ],
+    guide: { text: "Desde el lobby, abre tu perfil y copia tu UID o Player ID." }
+  },
+  pubg: {
+    name: "PUBG Mobile", sub: "UC con tu ID", from: "$20.99 MXN", coin: "UC",
+    art: "./pubg-bg.jpg", logo: "./pubg-logo.jpg", desc: "UC para tus pases, cajas y trajes en PUBG Mobile.",
+    regionShort: "Global / LATAM", featuredIndex: 3,
+    packs: [
+      { qty: "60 UC", price: "$20.99" }, { qty: "325 UC", price: "$106.99" },
+      { qty: "660 UC", price: "$213.99" }, { qty: "1,800 UC", price: "$534.99" },
+      { qty: "3,850 UC", price: "$1,064.99" }, { qty: "8,100 UC", price: "$2,104.99" }
+    ],
+    guide: { text: "Entra a tu perfil dentro del juego y copia tu ID numérico de jugador." }
+  },
+  marvel: {
+    name: "Marvel Rivals", sub: "Lattice con tu ID", from: "$18.99 MXN", coin: "Lattice",
+    art: "./marvel-bg.jpg", logo: "./marvel-logo.jpg", desc: "Lattice para pases y trajes en Marvel Rivals.",
+    regionShort: "Global / LATAM", featuredIndex: 3,
+    packs: [
+      { qty: "100 Lattice", price: "$18.99" }, { qty: "500 Lattice", price: "$95.99" },
+      { qty: "1,000 Lattice", price: "$187.99" }, { qty: "2,180 Lattice", price: "$375.99" },
+      { qty: "5,680 Lattice", price: "$940.99" }, { qty: "11,680 Lattice", price: "$1,907.99" }
+    ],
+    guide: { text: "Abre tu perfil en Marvel Rivals y copia tu UID o ID de jugador." }
+  }
+};
+const regionsByGame = { freefire: ["LATAM", "Brasil"], arena: ["Global / LATAM"], infinite: ["PC / Global"], blood: ["Global / LATAM"], pubg: ["Global / LATAM"], marvel: ["Global / LATAM"] };
+const defaultReviews = [
+  { name: "Mateo R.", stars: 5, text: "Me llegaron los diamantes de Free Fire en menos de 2 minutos por Spin." },
+  { name: "Valeria G.", stars: 5, text: "Súper confiables, pedí bonos para Arena Breakout y todo claro por WhatsApp." },
+  { name: "Diego H.", stars: 5, text: "Apliqué el 10% de primera compra y sin pedir contraseña." },
+  { name: "Sofía M.", stars: 5, text: "Recargué oro en Blood Strike para mi pase y todo salió súper rápido." },
+  { name: "Kevin L.", stars: 5, text: "Copié la CLABE, mandé captura y ya tenía mi saldo en el lobby." },
+  { name: "Andrea P.", stars: 4, text: "Buena atención por WhatsApp, solo tardó un poquito más por ser noche." },
+  { name: "Carlos T.", stars: 5, text: "Pedí Bonds de Arena Breakout Infinite sin dar clave, 100% recomendado." }
+];
+let reviews = [];
+try { const saved = JSON.parse(localStorage.getItem("nexus_reviews_v1") || "null"); reviews = Array.isArray(saved) && saved.length ? saved : defaultReviews.slice(); } catch (e) { reviews = defaultReviews.slice(); }
+let reviewIndex = 0, currentGame = "freefire", currentRegion = "LATAM", currentPackIndex = 0, currentPay = "Spin by OXXO", firstBuyDiscount = false;
+
+const homeView = document.getElementById("homeView"), detailView = document.getElementById("detailView"), backBtn = document.getElementById("backBtn"), brandHome = document.getElementById("brandHome"), bannerLogo = document.getElementById("bannerLogo"), detailGameTitle = document.getElementById("detailGameTitle"), detailGameDesc = document.getElementById("detailGameDesc"), regionChips = document.getElementById("regionChips"), packsGrid = document.getElementById("packsGrid"), guideText = document.getElementById("guideText"), playerIdInput = document.getElementById("playerIdInput"), firstBuyCheck = document.getElementById("firstBuyCheck"), payDetailsBox = document.getElementById("payDetailsBox"), orderSummaryText = document.getElementById("orderSummaryText"), sendWaBtn = document.getElementById("sendWaBtn");
+const reviewStarsEl = document.getElementById("reviewStars"), reviewQuoteEl = document.getElementById("reviewQuote"), reviewAuthorEl = document.getElementById("reviewAuthor"), reviewAvatarEl = document.getElementById("reviewAvatar"), reviewCounterEl = document.getElementById("reviewCounter"), avgRatingStatEl = document.getElementById("avgRatingStat"), reviewForm = document.getElementById("reviewForm");
+document.getElementById("year").textContent = new Date().getFullYear();
+
+document.querySelectorAll(".faq-trigger").forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    const item = btn.closest(".faq-item");
+    const panel = item.querySelector(".faq-panel");
+    const open = !item.classList.contains("is-open");
+    item.classList.toggle("is-open", open);
+    btn.setAttribute("aria-expanded", String(open));
+    panel.hidden = !open;
+  });
+});
+
+function renderReviews() {
+  if (!reviews.length) return;
+  if (reviewIndex >= reviews.length) reviewIndex = 0;
+  const r = reviews[reviewIndex], s = Math.max(1, Math.min(5, Number(r.stars) || 5));
+  reviewStarsEl.textContent = "★".repeat(s) + "☆".repeat(5 - s);
+  reviewQuoteEl.textContent = "“" + r.text + "”";
+  reviewAuthorEl.textContent = r.name;
+  reviewAvatarEl.textContent = (r.name || "C").trim().charAt(0).toUpperCase();
+  reviewCounterEl.textContent = (reviewIndex + 1) + " / " + reviews.length;
+  const avg = reviews.reduce(function (acc, item) { return acc + (Number(item.stars) || 5); }, 0) / reviews.length;
+  avgRatingStatEl.textContent = avg.toFixed(1) + "/5";
+  reviewQuoteEl.classList.remove("review-animate");
+  reviewStarsEl.classList.remove("review-animate");
+  void reviewQuoteEl.offsetWidth;
+  reviewQuoteEl.classList.add("review-animate");
+  reviewStarsEl.classList.add("review-animate");
+}
+reviewForm.addEventListener("submit", function (e) {
+  e.preventDefault();
+  const name = document.getElementById("reviewNameInput").value.trim(), stars = Number(document.getElementById("reviewStarsInput").value) || 5, text = document.getElementById("reviewCommentInput").value.trim();
+  if (!name || !text) return;
+  reviews.unshift({ name: name, stars: stars, text: text });
+  try { localStorage.setItem("nexus_reviews_v1", JSON.stringify(reviews)); } catch (err) {}
+  reviewIndex = 0; reviewForm.reset(); updateNightBanner(); renderReviews();
+});
+document.getElementById("prevReviewBtn").addEventListener("click", function () { reviewIndex = (reviewIndex - 1 + reviews.length) % reviews.length; renderReviews(); });
+document.getElementById("nextReviewBtn").addEventListener("click", function () { reviewIndex = (reviewIndex + 1) % reviews.length; renderReviews(); });
+function parseMxn(priceStr) { return Number(String(priceStr || "0").replace(/[^0-9.]/g, "")) || 0; }
+function isNightSchedule() { return false; }
+function getNightSurcharge(baseNum) { return 0; }
+function formatMxn(num, hadDecimals) {
+  const fixed = hadDecimals ? num.toFixed(2) : String(Math.round(num));
+  const parts = fixed.split(".");
+  parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  return "$" + (parts[1] ? parts[0] + "." + parts[1] : parts[0]);
+}
+function isFirstBuyEligible() { return currentGame === "freefire"; }
+function getEffectivePrice(priceStr) {
+  const base = parseMxn(priceStr);
+  const hadDecimals = /\.\d{2}/.test(priceStr);
+  let num = base;
+  if (firstBuyDiscount && isFirstBuyEligible()) num = Math.round(num * 0.9);
+  return { label: formatMxn(num, hadDecimals), num: num, surcharge: 0 };
+}
+function updateNightBanner() {}
+function renderPayBox() {
+  if (currentPay === "Spin by OXXO") payDetailsBox.innerHTML = '<div><strong>Spin by OXXO</strong> · Titular: Yesica Gomez</div><div class="copy-row"><span>CLABE: <code>728969000186107486</code></span><button type="button" class="btn btn-outline btn-sm" data-copy="728969000186107486">Copiar</button></div>';
+  else payDetailsBox.innerHTML = '<div><strong>Binance</strong> · Moneda: USDT</div><div class="copy-row"><span>UID: <code>1265835602</code></span><button type="button" class="btn btn-outline btn-sm" data-copy="1265835602">Copiar</button></div>';
+  const copyBtn = payDetailsBox.querySelector("[data-copy]");
+  if (copyBtn) copyBtn.addEventListener("click", function () { const val = copyBtn.dataset.copy; if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(val); copyBtn.textContent = "¡Copiado!"; setTimeout(function () { copyBtn.textContent = "Copiar"; }, 1400); });
+}
+function updateOrderLink() {
+  const game = games[currentGame], pack = game.packs[currentPackIndex] || game.packs[0], pid = (playerIdInput.value || "").trim() || "[escribe aquí tu ID]", promoActive = firstBuyDiscount && isFirstBuyEligible(), eff = getEffectivePrice(pack.price), promoLabel = promoActive ? " (10% OFF primera compra · Free Fire)" : "", nightLabel = "";
+  orderSummaryText.textContent = game.name + " · " + currentRegion + " · " + pack.qty + " · " + eff.label + " MXN" + promoLabel;
+  const msg = "⋆｡°✩ ᯓ★ ¡Hola Recargas Nexus! ✧\n⌘ Juego: " + game.name + "\n⌖ Región: " + currentRegion + "\n⟡ Paquete: " + pack.qty + " (" + eff.label + " MXN" + promoLabel + ")\n✦ Pago: " + currentPay + "\n✧ ID: " + pid;
+  sendWaBtn.href = WA_URL + "?text=" + encodeURIComponent(msg);
+}
+function renderDetail() {
+  const game = games[currentGame];
+  bannerLogo.src = game.logo; bannerLogo.alt = "Logo de " + game.name; detailGameTitle.textContent = game.name; detailGameDesc.textContent = game.desc;
+  guideText.textContent = game.guide ? game.guide.text : "Ingresa tu ID de jugador.";
+  const regs = regionsByGame[currentGame] || ["Global"];
+  if (!regs.includes(currentRegion)) currentRegion = regs[0];
+  regionChips.innerHTML = regs.map(function (r) { return '<button type="button" class="region-chip' + (r === currentRegion ? ' is-active' : '') + '" data-region="' + r + '">' + r + '</button>'; }).join("");
+  regionChips.querySelectorAll("[data-region]").forEach(function (btn) { btn.addEventListener("click", function () { currentRegion = btn.dataset.region; renderDetail(); }); });
+  const promoBox = firstBuyCheck.closest(".first-buy-row");
+  const eligible = isFirstBuyEligible();
+  if (promoBox) {
+    promoBox.hidden = !eligible;
+    if (!eligible) firstBuyCheck.checked = false;
+  }
+  const showDiscount = firstBuyDiscount && eligible;
+  packsGrid.innerHTML = game.packs.map(function (pack, idx) {
+    const isFeatured = idx === game.featuredIndex, eff = getEffectivePrice(pack.price);
+    const baseNum = parseMxn(pack.price);
+    const hasCompareDecimals = pack.comparePrice ? /\.\d{2}/.test(pack.comparePrice) : /\.\d{2}/.test(pack.price);
+    const compareNum = pack.comparePrice ? parseMxn(pack.comparePrice) : Math.round(baseNum * 1.25);
+    const referenceNum = Math.max(compareNum, eff.num + 1);
+    const strikeLabel = formatMxn(referenceNum, hasCompareDecimals) + ' MXN';
+    const shownLabel = eff.label + ' <small>MXN</small>';
+    const priceHtml = '<span class="pack-price">' + shownLabel + '</span><span class="muted" style="text-decoration:line-through;font-size:0.78rem;color:#c9d6ee">' + strikeLabel + '</span>';
+    return '<button type="button" class="pack-card' + (idx === currentPackIndex ? ' is-selected' : '') + (isFeatured ? ' is-featured' : '') + '" data-pack="' + idx + '">' + (isFeatured ? '<span class="pack-tag">★ DESTACADO</span>' : '') + '<span class="pack-qty">' + pack.qty + '</span>' + priceHtml + '</button>';
+  }).join("");
+  packsGrid.querySelectorAll("[data-pack]").forEach(function (btn) { btn.addEventListener("click", function () { currentPackIndex = Number(btn.dataset.pack); renderDetail(); }); });
+  renderPayBox(); updateOrderLink();
+}
+function playViewAnim(el) {
+  if (!el) return;
+  el.classList.remove("view-enter");
+  void el.offsetWidth;
+  el.classList.add("view-enter");
+}
+function openGame(key) {
+  currentGame = key;
+  currentPackIndex = games[key].featuredIndex || 0;
+  currentRegion = (regionsByGame[key] && regionsByGame[key][0]) || "Global";
+  homeView.hidden = true;
+  detailView.hidden = false;
+  renderDetail();
+  playViewAnim(detailView);
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+function openHome() {
+  detailView.hidden = true;
+  homeView.hidden = false;
+  playViewAnim(homeView);
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+function triggerTapAnim(el) {
+  if (!el) return;
+  el.classList.remove("is-tapped");
+  void el.offsetWidth;
+  el.classList.add("is-tapped");
+}
+document.addEventListener("click", function (e) {
+  const target = e.target.closest(".game-row-card, .pack-card, .pay-option, .region-chip, .faq-trigger");
+  if (target) triggerTapAnim(target);
+});
+document.querySelectorAll("[data-game]").forEach(function (tile) {
+  tile.addEventListener("click", function () {
+    const key = tile.dataset.game;
+    setTimeout(function () { openGame(key); }, 210);
+  });
+});
+document.querySelectorAll("[data-pay]").forEach(function (btn) { btn.addEventListener("click", function () { currentPay = btn.dataset.pay; document.querySelectorAll("[data-pay]").forEach(function (b) { b.classList.toggle("is-active", b === btn); }); renderPayBox(); updateOrderLink(); }); });
+firstBuyCheck.addEventListener("change", function () { firstBuyDiscount = firstBuyCheck.checked; renderDetail(); });
+playerIdInput.addEventListener("input", updateOrderLink);
+backBtn.addEventListener("click", function () {
+  triggerTapAnim(backBtn);
+  setTimeout(openHome, 180);
+});
+brandHome.addEventListener("click", function (e) { e.preventDefault(); openHome(); });
+renderReviews();
+  </script>
+</body>
+</html>
